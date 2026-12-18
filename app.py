@@ -7,6 +7,7 @@ from collections import Counter
 from inspect import signature
 
 import cerebro_universal as motor
+import treino_assunto
 import streamlit as st
 
 st.set_page_config(page_title="Tutor IA Adaptativo", page_icon="🧠", layout="centered")
@@ -217,6 +218,8 @@ def menu_inicial():
             st.caption("O banco abaixo é autoral. Reproduz a divisão e a pontuação da objetiva, não a dificuldade da banca nem todo o conteúdo do edital. As provas oficiais estão nos links externos.")
     if ss.roteiro["pendencias"]:
         revisoes()
+    if PCPE:
+        treino_assunto.interface(st, itens)
     st.subheader("Como vamos estudar?")
     with st.container(key="modalidades"):
         a, b = st.columns(2)
@@ -771,7 +774,7 @@ with st.sidebar:
         st.metric("Taxa de acertos", f"{a['acertos'] / a['total']:.0%}" if a["total"] else "—")
     if r and r["fase"] != "fim" and st.button("Sair e descartar treino"):
         menu()
-    st.caption(f"Versão 0.3.0 · Núcleo {motor.VERSAO} · sessão temporária")
+    st.caption(f"Versão 0.4.0 · Núcleo {motor.VERSAO} · sessão temporária")
 
 if not r:
     menu_inicial()

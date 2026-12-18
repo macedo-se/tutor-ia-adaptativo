@@ -6,6 +6,10 @@ Sistema inteligente de aprendizagem adaptativa e preparação para concursos pú
 
 **Preparação PC-PE · Agente:** selecione o pacote PC-PE no aplicativo. São 68 questões autorais, incluindo um simulado exclusivamente objetivo de 60 questões (20 de Direito e 40 de Conhecimentos Específicos) e oito itens de reserva. O banco cobre os grupos de matérias, não todos os subtópicos do edital. Confira os [documentos oficiais e a trilha inicial](docs/PCPE-TRILHA-INICIAL.md). O aplicativo não calcula chance de aprovação.
 
+**Treino por assunto (PC-PE · Agente):** no campo inicial, digite por exemplo *Quero 5 exercícios de fixação de contabilidade sobre balanço patrimonial*. O banco local funciona sem conta ou chave e não mexe no simulado, na nota anterior nem no roteiro de revisão. A correção traz explicações, confiança/motivo e relatório TXT. São itens autorais, não previsão da prova.
+
+**IA opcional neste novo campo:** se quiser usar o modelo para identificar o tema, informe sua própria chave do OpenRouter no campo de senha e marque a autorização. A solicitação vai para `openrouter/free` (sujeito a cotas), enviando o pedido e o catálogo público de temas, não suas respostas. Não informe dados pessoais. A chave não entra no repositório, relatório ou roteiro. O modelo não escreve questões nem gabaritos; só escolhe um tema existente. Sem chave, sem autorização ou se o provedor falhar, o banco local continua disponível. O Curador Copilot ainda é ferramenta de manutenção no GitHub, não parte da sessão de estudo.
+
 **Revisão:** transfira o [relatório para um tutor privado](docs/RELATORIO-PARA-TUTOR.md) quando quiser uma explicação mais profunda. O [curador do repositório](.github/agents/curador-concursos.agent.md) ajuda a propor atualizações no código e conteúdo; não recebe resultados de alunos.
 
 **Matemática básica:** o piloto original continua disponível com 18 questões autorais de partilha, porcentagem e preço por unidade.
