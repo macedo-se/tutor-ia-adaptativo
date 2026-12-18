@@ -2,6 +2,8 @@
 
 import json
 import time
+from pathlib import Path
+from collections import Counter
 from inspect import signature
 
 import cerebro_universal as motor
@@ -55,8 +57,28 @@ NOMES = {
 }
 CONFIANCA = {"Certeza": "certeza", "Dúvida": "duvida", "Chute": "chute"}
 GUIADOS = ("aula", "guiado")
+ROTAS = {"PC-PE · Agente": "base_pcpe.json", "Fundamentos · Matemática": "base_piloto.json"}
+CHAVES_DE_TRILHA = ("roteiro", "ultimo", "provas", "tema")
+if "trilha" not in ss:
+    ss.trilha = "Fundamentos · Matemática" if ss.get("amostra") or ss.get("roteiro") else "PC-PE · Agente"
+if not ss.get("amostra"):
+    if "seletor_trilha" not in ss:
+        ss.seletor_trilha = ss.trilha
+    ss.trilha = st.selectbox("Trilha de estudo", list(ROTAS), key="seletor_trilha")
+trilha = ss.trilha
+PCPE = trilha == "PC-PE · Agente"
+if ss.get("trilha_ativa") != trilha:
+    anterior = ss.get("trilha_ativa")
+    if anterior:
+        ss.setdefault("trilhas_guardadas", {})[anterior] = {k:ss[k] for k in CHAVES_DE_TRILHA if k in ss}
+        for k in CHAVES_DE_TRILHA:
+            ss.pop(k, None)
+        for k, v in ss.trilhas_guardadas.get(trilha, {}).items():
+            ss[k] = v
+    ss.trilha_ativa = trilha
+caminho_base = Path(__file__).with_name(ROTAS[trilha])
 try:
-    base = motor.consultar()
+    base = motor.consultar(caminho_base)
 except (OSError, ValueError, TypeError):
     st.error("Base indisponível. O tutor suspendeu as questões e a pontuação.")
     st.stop()
@@ -78,6 +100,8 @@ if base["bloqueados"]:
 def nova(modo, primeiro=None, excluidos=(), origens=None):
     ss["escolha_simulado"] = False
     disponiveis = [i for i in itens if i not in excluidos]
+    if PCPE and modo == "real":
+        disponiveis = [i for i in disponiveis if not itens[i].get("reserva")]
     if not disponiveis:
         return
     if modo != "real":
@@ -88,8 +112,16 @@ def nova(modo, primeiro=None, excluidos=(), origens=None):
         disponiveis = disponiveis[inicio:] + disponiveis[:inicio]
     if primeiro is None and modo in GUIADOS and ss.get("tema"):
         primeiro = next((j for j in disponiveis if itens[j]["habilidade"] == ss.tema), None)
+    if PCPE and modo in ("rapido", "diagnostico"):
+        grupos = {}
+        for j in disponiveis:
+            grupos.setdefault(itens[j]["disciplina"], []).append(j)
+        disponiveis = [
+            grupo[k] for k in range(max(map(len, grupos.values())))
+            for grupo in grupos.values() if k < len(grupo)
+        ]
     primeiro = primeiro or disponiveis[0]
-    limite = 6 if modo == "real" else 10
+    limite = (60 if PCPE else 6) if modo == "real" else 10
     if modo in ("rapido", "diagnostico") and ss.get("tempo"):
         limite = min(limite, max(1, ss["tempo"] // 2))
     ordem = [primeiro] if modo in GUIADOS else disponiveis[:limite]
@@ -100,6 +132,7 @@ def nova(modo, primeiro=None, excluidos=(), origens=None):
         if ss.get("tempo"):
             ordem = ordem[: max(1, ss["tempo"] // 2)]
     ss.amostra = {
+        "inicio": time.time(),
         "origens": origens or {},
         "editando": False,
         "hash": base["hash"],
@@ -170,6 +203,18 @@ def revisoes():
 
 
 def menu_inicial():
+    if PCPE:
+        with st.expander("Fontes oficiais e limites do treino"):
+            st.markdown("[Edital consolidado PC-PE 2026, Cebraspe](https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/519CF9F3EE34C628187EC74117A647546F1BAC48B20D818048E5D3DC90DF3515.html)")
+            oficial = "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/"
+            for titulo, arq in (
+                ("Prova anterior Agente 2024, Noções de Direito", "MATRIZ_954PC_PECB1_00_COM_JUSTIFICATIVA.PDF"),
+                ("Gabarito definitivo, Direito", "GAB_DEFINITIVO_MATRIZ_954PC_PECB1_00.PDF"),
+                ("Prova anterior Agente 2024, Específicos", "MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.PDF"),
+                ("Gabarito definitivo, Específicos", "GAB_DEFINITIVO_MATRIZ_954PC_PE001_00.PDF"),
+            ):
+                st.markdown(f"[{titulo}]({oficial}{arq})")
+            st.caption("O banco abaixo é autoral. Reproduz a divisão e a pontuação da objetiva, não a dificuldade da banca nem todo o conteúdo do edital. As provas oficiais estão nos links externos.")
     if ss.roteiro["pendencias"]:
         revisoes()
     st.subheader("Como vamos estudar?")
@@ -193,7 +238,7 @@ def menu_inicial():
         if d.button("Real · sem ajuda", **LARGO):
             nova("real")
         st.caption(
-            "A prova desta amostra tem até 6 questões, sem cronômetro ou regras de edital. Só há correção depois da entrega."
+            "No PC-PE: 60 itens autorais, 20 de Direito e 40 específicos, com a regra objetiva do edital; questões-reserva ficam para reteste; no piloto de Matemática: até 6 itens. Só há correção depois da entrega."
         )
     elif not ss.roteiro["vistos"]:
         with st.container(key="aviso"):
@@ -255,9 +300,9 @@ def escolher_apoio(q, r, d):
             st.info(q.get("apoios", {}).get(codigo, motor.ACOES[codigo]))
 
 
-def decidir_uma(r, i, resposta, confianca=None, motivo=None):
+def decidir_uma(r, i, resposta, confianca=None, motivo=None, motivo_relato=None):
     try:
-        resultado = motor.conferir(base, i, resposta)
+        resultado = motor.conferir(base, i, resposta, caminho_base)
     except (OSError, ValueError, TypeError):
         resultado = "bloqueada"
     if resultado not in ("acerto", "erro", "branco"):
@@ -271,6 +316,7 @@ def decidir_uma(r, i, resposta, confianca=None, motivo=None):
         "resultado": resultado,
         "confianca": confianca,
         "motivo": motivo,
+        "motivo_relato": motivo_relato,
     }
 
 
@@ -450,7 +496,7 @@ def pergunta(r, i, q):
         titulo = (
             "Confiança · opcional"
             if r["editando"]
-            else "Toque na confiança para confirmar e avançar"
+            else "Indique a confiança e depois registre a resposta" if PCPE else "Toque na confiança para confirmar e avançar"
         )
         conf = CONFIANCA.get(
             st.radio(
@@ -462,9 +508,21 @@ def pergunta(r, i, q):
                 key="c" + r["uid"] + i,
             )
         )
+    motivo = None
+    if PCPE and escolha not in (None, "Em branco") and modo != "real" and not agora:
+        motivos_pcpe = {
+            "Não estudei o assunto": "base",
+            "Confundi duas regras ou alternativas": "confusao",
+            "Já vi, mas esqueci": "base",
+            "Travei na leitura": "leitura",
+            "Travei no cálculo": "calculo",
+            "Fui por eliminação": "confusao",
+        }
+        motivo_rotulo = st.selectbox("O que aconteceu? (opcional)", list(motivos_pcpe), index=None, key="pcmot" + r["uid"] + i)
+        motivo = motivos_pcpe.get(motivo_rotulo)
     texto = "Confirmar" if agora else "Registrar e avançar"
     if modo != "real":
-        texto += " sem indicar confiança"
+        texto += " sem indicar confiança" if not PCPE else ""
     if r["editando"]:
         texto = "Salvar e voltar à revisão"
     avancar = st.button(
@@ -473,9 +531,15 @@ def pergunta(r, i, q):
         disabled=escolha is None,
         key="enviar_" + r["uid"] + i,
     )
-    if escolha is not None and (avancar or (conf and not r["editando"])):
+    if PCPE and not agora and not r["editando"] and st.button("Corrigir o que já fiz", disabled=escolha is None and not r["marcas"], key="parcial_" + r["uid"] + i):
+        if escolha is not None:
+            r["marcas"][i] = {"resposta": "" if escolha == "Em branco" else escolha, "confianca": conf, "motivo": motivo, "motivo_relato": locals().get("motivo_rotulo")}
+        for j in r["ordem"]:
+            r["marcas"].setdefault(j, {"resposta": "", "confianca": None})
+        fechar(r)
+    if escolha is not None and (avancar or (conf and not r["editando"] and (not PCPE or agora))):
         resposta = "" if escolha == "Em branco" else escolha
-        r["marcas"][i] = {"resposta": resposta, "confianca": conf}
+        r["marcas"][i] = {"resposta": resposta, "confianca": conf, "motivo": motivo, "motivo_relato": locals().get("motivo_rotulo")}
         if agora:
             reg = decidir_uma(r, i, resposta, conf)
             r["resp"][i] = reg
@@ -548,6 +612,41 @@ def relato_final(r):
 def resumo(r):
     a = acertos(r)
     st.subheader(f"{a['acertos']} de {a['total']} acertos")
+    if PCPE:
+        por_disc = {}
+        for i, reg in r["resp"].items():
+            por_disc.setdefault(itens[i]["disciplina"], Counter())[reg["resultado"]] += 1
+        if r["modo"] == "real":
+            st.caption("Formato objetivo: 1 ponto por acerto, sem desconto. Rodada autoral; não substitui a prova completa, redação ou demais etapas.")
+        duvidas = sum(reg["confianca"] in ("duvida","chute") for reg in r["resp"].values())
+        duracao = int(max(0, time.time() - r.get("inicio", time.time())))
+        partes = [
+            "PC-PE AGENTE · " + NOMES[r["modo"]] + " · base autoral v" + base["versao"],
+            f"Nota: {a['acertos']}/{a['total']} | erros: {a['erros']} | brancos: {a['brancos']} | dúvida/chute: {duvidas} | tempo corrido: {duracao//60} min {duracao%60} s",
+        ]
+        st.markdown("**Diagnóstico por disciplina**")
+        for nome, c in por_disc.items():
+            linha = f"{nome}: {c['acerto']} certas, {c['erro']} erradas e {c['branco']} em branco"
+            st.write(linha)
+            partes.append(linha)
+        revisao = []
+        for i in a["reteste"]:
+            reg, q = r["resp"][i], itens[i]
+            partes.append(f"{i} | {q['disciplina']} / {q['habilidade']} | {reg['resultado']} | {reg['confianca'] or 'confiança não informada'} | {reg.get('motivo_relato') or reg['motivo'] or 'motivo não informado'} | {q['explicacao']}")
+            revisao.append(q["explicacao"])
+        relatorio = "\n".join(partes)
+        with st.expander("Levar relatório para IA -ESTUDOS"):
+            st.text_area("Texto para copiar e colar no projeto", value=relatorio, height=230)
+            st.download_button("Baixar relatório TXT", relatorio, file_name="pc-pe-rodada.txt", mime="text/plain")
+            st.link_button("Abrir IA -ESTUDOS", "https://chatgpt.com/g/g-p-695cde8f23248191a0df981a3a3ba13a/project")
+            st.caption("O aplicativo não envia dados automaticamente ao ChatGPT.")
+        if revisao:
+            with st.expander("Resumo e áudio de revisão"):
+                trecho = " ".join(dict.fromkeys(revisao[:5]))
+                st.write(trecho)
+                st.caption("Teste a memória: explique a regra em voz alta sem ler. Depois confira e resolva outro caso da mesma habilidade.")
+                texto_seguro = json.dumps(trecho, ensure_ascii=True).replace("<", r"\u003c")
+                st.components.v1.html("""<button id="ler" style="min-height:40px">Ouvir revisão</button> <button id="parar" style="min-height:40px">Parar</button><p id="status" role="status"></p><script>document.querySelector('#ler').onclick=()=>{if(!window.speechSynthesis){document.querySelector('#status').textContent='Sem voz neste navegador.';return;}speechSynthesis.cancel();const a=new SpeechSynthesisUtterance(""" + texto_seguro + """);a.lang='pt-BR';a.onerror=()=>document.querySelector('#status').textContent='Áudio indisponível. Leia o resumo.';speechSynthesis.speak(a);};document.querySelector('#parar').onclick=()=>window.speechSynthesis?.cancel();</script>""", height=90)
     st.write(
         f"Erros · {a['erros']}   |   Em branco · {a['brancos']}   |   Reteste · {len(a['reteste'])}"
     )
@@ -628,7 +727,7 @@ def resumo(r):
 r = ss.get("amostra")
 if not r:
     st.title("🧠 Tutor IA Adaptativo")
-    st.caption(f"{base['titulo']} · Piloto autoral · {len(itens)} itens disponíveis")
+    st.caption(f"{base['titulo']} · Banco autoral · {len(itens)} itens disponíveis")
 else:
     st.caption(f"🧠  Tutor IA Adaptativo    /    {base['titulo']}    /    Questões autorais")
 if r and r["fase"] == "fim" and not r.get("registrada"):
@@ -672,7 +771,7 @@ with st.sidebar:
         st.metric("Taxa de acertos", f"{a['acertos'] / a['total']:.0%}" if a["total"] else "—")
     if r and r["fase"] != "fim" and st.button("Sair e descartar treino"):
         menu()
-    st.caption(f"Versão 0.2.0 · Núcleo {motor.VERSAO} · sessão temporária")
+    st.caption(f"Versão 0.3.0 · Núcleo {motor.VERSAO} · sessão temporária")
 
 if not r:
     menu_inicial()

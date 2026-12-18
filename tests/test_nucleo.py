@@ -205,6 +205,11 @@ class Nucleo(unittest.TestCase):
         self.assertNotEqual(d["acao"], "calculo")
 
 
+
+def abrir_matematica():
+    teste = AppTest.from_file(str(root / "app.py")).run()
+    return teste.selectbox(key="seletor_trilha").select("Fundamentos · Matemática").run()
+
 class Tela(unittest.TestCase):
     def setUp(self):
         sem_rede = patch.object(
@@ -212,7 +217,7 @@ class Tela(unittest.TestCase):
         )
         sem_rede.start()
         self.addCleanup(sem_rede.stop)
-        self.at = AppTest.from_file(str(root / "app.py"), default_timeout=12).run()
+        self.at = abrir_matematica()
         self.ok()
 
     def ok(self):
@@ -242,7 +247,7 @@ class Tela(unittest.TestCase):
             ("Entender a pergunta", "apenas um dos 6 grupos"),
             ("Não conhecia a regra", "Desenhe 6 círculos"),
         ]:
-            self.at = AppTest.from_file(str(root / "app.py")).run()
+            self.at = abrir_matematica()
             self.botao("Aula guiada")
             self.radio("6")
             self.botao("Confirmar")
@@ -317,12 +322,12 @@ class Tela(unittest.TestCase):
 
     def test_25_separacao(self):
         self.botao("Aula guiada")
-        outro = AppTest.from_file(str(root / "app.py")).run()
+        outro = abrir_matematica()
         self.assertFalse(list(outro.radio))
         self.assertIn("📘 Aula guiada", [b.label for b in outro.button])
 
     def test_26_escolha_tema(self):
-        self.at.selectbox[0].select("Porcentagem de uma quantidade").run()
+        self.at.selectbox(key="tema").select("Porcentagem de uma quantidade").run()
         self.botao("Aula guiada")
         self.assertIn("25%", self.texto())
 
@@ -392,7 +397,7 @@ class Tela(unittest.TestCase):
             "resultado",
         ):
             self.assertNotIn(proibido, dados)
-        outro = AppTest.from_file(str(root / "app.py")).run()
+        outro = abrir_matematica()
         self.assertFalse(outro.session_state["roteiro"]["pendencias"])
         self.assertFalse(list(outro.metric))
         self.botao("Voltar ao início")
