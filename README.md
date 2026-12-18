@@ -4,9 +4,13 @@ Sistema inteligente de aprendizagem adaptativa e preparação para concursos pú
 
 [Abrir o aplicativo](https://tutor-ia-adaptativo-4zwqdvwnt3app2sxaqxxfcn.streamlit.app/)
 
-**Piloto 0.2.0 · Núcleo 1.1** — 18 questões autorais de matemática básica, com partilha, porcentagem e preço por unidade. Nenhuma prova, banca ou pessoa é predefinida. O piloto não calcula chance de aprovação.
+**Preparação PC-PE · Agente:** selecione o pacote PC-PE no aplicativo. São 68 questões autorais, incluindo um simulado exclusivamente objetivo de 60 questões (20 de Direito e 40 de Conhecimentos Específicos) e oito itens de reserva. O banco cobre os grupos de matérias, não todos os subtópicos do edital. Confira os [documentos oficiais e a trilha inicial](docs/PCPE-TRILHA-INICIAL.md). O aplicativo não calcula chance de aprovação.
 
-## Como experimentar
+**Revisão:** transfira o [relatório para um tutor privado](docs/RELATORIO-PARA-TUTOR.md) quando quiser uma explicação mais profunda. O [curador do repositório](.github/agents/curador-concursos.agent.md) ajuda a propor atualizações no código e conteúdo; não recebe resultados de alunos.
+
+**Matemática básica:** o piloto original continua disponível com 18 questões autorais de partilha, porcentagem e preço por unidade.
+
+## Como experimentar o pacote de Matemática básica
 
 Abra **Aula guiada** e tente resolver o problema das peças. Toque na resposta e indique a confiança para avançar, ou use o botão para pular a confiança. Se errar, informe onde travou. Compare a explicação com o desenho e tente outra questão da mesma habilidade.
 
