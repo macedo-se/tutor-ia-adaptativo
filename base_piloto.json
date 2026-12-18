@@ -1,0 +1,584 @@
+{
+  "alvo": "fundamentos",
+  "versao": "1",
+  "piloto": true,
+  "titulo": "Matemática básica",
+  "itens": [
+    {
+      "id": "F01",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Partilha em grupos iguais",
+      "pergunta": "Uma oficina reparte 24 peças por igual entre 6 pessoas. Quantas peças cada pessoa recebe?",
+      "opcoes": [
+        "4",
+        "6",
+        "5",
+        "18"
+      ],
+      "correta": "4",
+      "explicacao": "São 6 grupos iguais. Divida 24 por 6 e obtenha 4 por grupo.",
+      "pista": "Parte de cada grupo × número de grupos = total.",
+      "apoios": {
+        "leitura": "O total é 24. A pergunta pede quanto fica em apenas um dos 6 grupos.",
+        "base": "Desenhe 6 círculos. Distribua os 24 pontos, um em cada círculo por vez, até acabar.",
+        "calculo": "Confira de trás para frente. Se o resultado for 4, então 6 × 4 deve dar 24.",
+        "confusao": "6 conta os grupos. O que procuramos é o tamanho de cada grupo."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 4 × 6 = 24.",
+      "verificacao": [
+        "partilha",
+        24,
+        6
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "d9a66da70e5fca8e4a07cb59641d7039833e82f65439f873484d1a9884f845f1"
+    },
+    {
+      "id": "F02",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Porcentagem de uma quantidade",
+      "pergunta": "Uma turma de 60 pessoas teve 25% de ausências. Quantas pessoas faltaram?",
+      "opcoes": [
+        "15",
+        "16",
+        "25",
+        "45"
+      ],
+      "correta": "15",
+      "explicacao": "Multiplique 60 por 25 e divida por 100. O resultado é 1500 ÷ 100 = 15.",
+      "pista": "Um por cento significa uma parte de cada cem.",
+      "apoios": {
+        "leitura": "A pergunta pede o valor correspondente a 25% do total de 60.",
+        "base": "Pense em 1% de 60 como 60 ÷ 100. Precisamos de 25 dessas partes.",
+        "calculo": "Verifique a multiplicação primeiro. 60 × 25 = 1500. Depois divida por 100.",
+        "confusao": "A parte é 15. O restante, que não foi pedido, seria 45."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 15 × 100 = 1500 = 60 × 25.",
+      "verificacao": [
+        "percentual",
+        60,
+        25
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "41b524c8aa339a6f4c88ca899fb7787b72c1acc06380be497b940a4c81742116"
+    },
+    {
+      "id": "F03",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Preço de uma unidade",
+      "pergunta": "Quatro cadernos de mesmo preço custam juntos 36 reais. Qual o preço de um caderno, em reais?",
+      "opcoes": [
+        "32",
+        "10",
+        "4",
+        "9"
+      ],
+      "correta": "9",
+      "explicacao": "Divida o total de 36 por 4. O resultado por unidade é 9.",
+      "pista": "Preço de um item × quantidade = valor total.",
+      "apoios": {
+        "leitura": "O total é 36 reais. Procure quanto custa só uma unidade.",
+        "base": "Imagine 4 montes iguais de moedas de um real. Juntos têm 36 moedas. Distribua uma moeda por monte a cada volta.",
+        "calculo": "Confira de trás para frente. Se o resultado for 9, então 4 × 9 deve dar 36.",
+        "confusao": "4 é a quantidade de unidades. 36 é o custo de todas juntas."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 9 × 4 = 36.",
+      "verificacao": [
+        "custo_unitario",
+        36,
+        4
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "cf27c375100dbac221e68c03ff5a3ecbe4631f15c762739fccb9409afb1efb41"
+    },
+    {
+      "id": "F04",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Partilha em grupos iguais",
+      "pergunta": "Uma biblioteca distribui 35 livros igualmente em 5 caixas. Quantos livros ficam em cada caixa?",
+      "opcoes": [
+        "5",
+        "7",
+        "30",
+        "8"
+      ],
+      "correta": "7",
+      "explicacao": "São 5 grupos iguais. Divida 35 por 5 e obtenha 7 por grupo.",
+      "pista": "Parte de cada grupo × número de grupos = total.",
+      "apoios": {
+        "leitura": "O total é 35. A pergunta pede quanto fica em apenas um dos 5 grupos.",
+        "base": "Desenhe 5 círculos. Distribua os 35 pontos, um em cada círculo por vez, até acabar.",
+        "calculo": "Confira de trás para frente. Se o resultado for 7, então 5 × 7 deve dar 35.",
+        "confusao": "5 conta os grupos. O que procuramos é o tamanho de cada grupo."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 7 × 5 = 35.",
+      "verificacao": [
+        "partilha",
+        35,
+        5
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "931e3f7ebe7cb8e68a801444748bef4516f9a19f55e1fee65763ddd5e8808d36"
+    },
+    {
+      "id": "F05",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Porcentagem de uma quantidade",
+      "pergunta": "De 120 itens, 10% serão revisados. Quantos itens serão revisados?",
+      "opcoes": [
+        "13",
+        "108",
+        "12",
+        "10"
+      ],
+      "correta": "12",
+      "explicacao": "Multiplique 120 por 10 e divida por 100. O resultado é 1200 ÷ 100 = 12.",
+      "pista": "Um por cento significa uma parte de cada cem.",
+      "apoios": {
+        "leitura": "A pergunta pede o valor correspondente a 10% do total de 120.",
+        "base": "Pense em 1% de 120 como 120 ÷ 100. Precisamos de 10 dessas partes.",
+        "calculo": "Verifique a multiplicação primeiro. 120 × 10 = 1200. Depois divida por 100.",
+        "confusao": "A parte é 12. O restante, que não foi pedido, seria 108."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 12 × 100 = 1200 = 120 × 10.",
+      "verificacao": [
+        "percentual",
+        120,
+        10
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "8564ed5396b313e46f17cce0c684585da60ef9e9c6b62dbbaf8a4dd1f915ef24"
+    },
+    {
+      "id": "F06",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Preço de uma unidade",
+      "pergunta": "Oito entradas iguais custaram 56 reais no total. Quanto custou cada entrada, em reais?",
+      "opcoes": [
+        "6",
+        "7",
+        "48",
+        "8"
+      ],
+      "correta": "7",
+      "explicacao": "Divida o total de 56 por 8. O resultado por unidade é 7.",
+      "pista": "Preço de um item × quantidade = valor total.",
+      "apoios": {
+        "leitura": "O total é 56 reais. Procure quanto custa só uma unidade.",
+        "base": "Imagine 8 montes iguais de moedas de um real. Juntos têm 56 moedas. Distribua uma moeda por monte a cada volta.",
+        "calculo": "Confira de trás para frente. Se o resultado for 7, então 8 × 7 deve dar 56.",
+        "confusao": "8 é a quantidade de unidades. 56 é o custo de todas juntas."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 7 × 8 = 56.",
+      "verificacao": [
+        "custo_unitario",
+        56,
+        8
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "0c52ddc772ef9a6822a12367e8aa74d138be1507edd68c7dd85205cbf837a130"
+    },
+    {
+      "id": "F07",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Partilha em grupos iguais",
+      "pergunta": "Um instrutor divide 72 fichas igualmente entre 9 equipes. Quantas fichas cada equipe recebe?",
+      "opcoes": [
+        "7",
+        "63",
+        "8",
+        "9"
+      ],
+      "correta": "8",
+      "explicacao": "São 9 grupos iguais. Divida 72 por 9 e obtenha 8 por grupo.",
+      "pista": "Parte de cada grupo × número de grupos = total.",
+      "apoios": {
+        "leitura": "O total é 72. A pergunta pede quanto fica em apenas um dos 9 grupos.",
+        "base": "Desenhe 9 círculos. Distribua os 72 pontos, um em cada círculo por vez, até acabar.",
+        "calculo": "Confira de trás para frente. Se o resultado for 8, então 9 × 8 deve dar 72.",
+        "confusao": "9 conta os grupos. O que procuramos é o tamanho de cada grupo."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 8 × 9 = 72.",
+      "verificacao": [
+        "partilha",
+        72,
+        9
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "daa9815c33c95821f7d5e758a252d8d6216a0ed9e7e3d9dcbbfadf10ac1982ce"
+    },
+    {
+      "id": "F08",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Porcentagem de uma quantidade",
+      "pergunta": "Uma loja deu 15% de desconto em um produto de 80 reais. Quantos reais foram descontados?",
+      "opcoes": [
+        "68",
+        "15",
+        "12",
+        "13"
+      ],
+      "correta": "12",
+      "explicacao": "Multiplique 80 por 15 e divida por 100. O resultado é 1200 ÷ 100 = 12.",
+      "pista": "Um por cento significa uma parte de cada cem.",
+      "apoios": {
+        "leitura": "A pergunta pede o valor correspondente a 15% do total de 80.",
+        "base": "Pense em 1% de 80 como 80 ÷ 100. Precisamos de 15 dessas partes.",
+        "calculo": "Verifique a multiplicação primeiro. 80 × 15 = 1200. Depois divida por 100.",
+        "confusao": "A parte é 12. O restante, que não foi pedido, seria 68."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 12 × 100 = 1200 = 80 × 15.",
+      "verificacao": [
+        "percentual",
+        80,
+        15
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "dbe68ebf737656a904a99c92d3f224a49655fd306bdf7a1c73dd11b9063fbc7b"
+    },
+    {
+      "id": "F09",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Preço de uma unidade",
+      "pergunta": "Três camisetas de mesmo preço somam 45 reais. Qual o valor de uma camiseta, em reais?",
+      "opcoes": [
+        "3",
+        "15",
+        "16",
+        "42"
+      ],
+      "correta": "15",
+      "explicacao": "Divida o total de 45 por 3. O resultado por unidade é 15.",
+      "pista": "Preço de um item × quantidade = valor total.",
+      "apoios": {
+        "leitura": "O total é 45 reais. Procure quanto custa só uma unidade.",
+        "base": "Imagine 3 montes iguais de moedas de um real. Juntos têm 45 moedas. Distribua uma moeda por monte a cada volta.",
+        "calculo": "Confira de trás para frente. Se o resultado for 15, então 3 × 15 deve dar 45.",
+        "confusao": "3 é a quantidade de unidades. 45 é o custo de todas juntas."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 15 × 3 = 45.",
+      "verificacao": [
+        "custo_unitario",
+        45,
+        3
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "b69276f2a8804d8ba4d70106f06609d705df55cf570527d063d909020412f1de"
+    },
+    {
+      "id": "F10",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Partilha em grupos iguais",
+      "pergunta": "Há 42 lugares em 7 fileiras iguais. Quantos lugares há em cada fileira?",
+      "opcoes": [
+        "7",
+        "5",
+        "35",
+        "6"
+      ],
+      "correta": "6",
+      "explicacao": "São 7 grupos iguais. Divida 42 por 7 e obtenha 6 por grupo.",
+      "pista": "Parte de cada grupo × número de grupos = total.",
+      "apoios": {
+        "leitura": "O total é 42. A pergunta pede quanto fica em apenas um dos 7 grupos.",
+        "base": "Desenhe 7 círculos. Distribua os 42 pontos, um em cada círculo por vez, até acabar.",
+        "calculo": "Confira de trás para frente. Se o resultado for 6, então 7 × 6 deve dar 42.",
+        "confusao": "7 conta os grupos. O que procuramos é o tamanho de cada grupo."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 6 × 7 = 42.",
+      "verificacao": [
+        "partilha",
+        42,
+        7
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "f3840022ef42246dccc3266a9689e18384c8fccc187f30be05a0b212d5366779"
+    },
+    {
+      "id": "F11",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Porcentagem de uma quantidade",
+      "pergunta": "Um grupo tem 50 inscritos. Se 40% compareceram, quantas pessoas compareceram?",
+      "opcoes": [
+        "30",
+        "40",
+        "20",
+        "21"
+      ],
+      "correta": "20",
+      "explicacao": "Multiplique 50 por 40 e divida por 100. O resultado é 2000 ÷ 100 = 20.",
+      "pista": "Um por cento significa uma parte de cada cem.",
+      "apoios": {
+        "leitura": "A pergunta pede o valor correspondente a 40% do total de 50.",
+        "base": "Pense em 1% de 50 como 50 ÷ 100. Precisamos de 40 dessas partes.",
+        "calculo": "Verifique a multiplicação primeiro. 50 × 40 = 2000. Depois divida por 100.",
+        "confusao": "A parte é 20. O restante, que não foi pedido, seria 30."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 20 × 100 = 2000 = 50 × 40.",
+      "verificacao": [
+        "percentual",
+        50,
+        40
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "736f52950ff621899b1b7efaaaa250b79e0e3500dd6d234a97bd5daa79aa5fd9"
+    },
+    {
+      "id": "F12",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Preço de uma unidade",
+      "pergunta": "Seis lâmpadas idênticas custam 48 reais no total. Qual o preço de uma delas, em reais?",
+      "opcoes": [
+        "8",
+        "9",
+        "42",
+        "6"
+      ],
+      "correta": "8",
+      "explicacao": "Divida o total de 48 por 6. O resultado por unidade é 8.",
+      "pista": "Preço de um item × quantidade = valor total.",
+      "apoios": {
+        "leitura": "O total é 48 reais. Procure quanto custa só uma unidade.",
+        "base": "Imagine 6 montes iguais de moedas de um real. Juntos têm 48 moedas. Distribua uma moeda por monte a cada volta.",
+        "calculo": "Confira de trás para frente. Se o resultado for 8, então 6 × 8 deve dar 48.",
+        "confusao": "6 é a quantidade de unidades. 48 é o custo de todas juntas."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 8 × 6 = 48.",
+      "verificacao": [
+        "custo_unitario",
+        48,
+        6
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "e6e6d9ebf5b0e04df787cb9c4954544ee7fb473f3045fe9f1242af1534c9d307"
+    },
+    {
+      "id": "F13",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Partilha em grupos iguais",
+      "pergunta": "Uma equipe coloca 45 amostras em 5 bandejas com quantidades iguais. Quantas ficam em cada uma?",
+      "opcoes": [
+        "5",
+        "9",
+        "40",
+        "10"
+      ],
+      "correta": "9",
+      "explicacao": "São 5 grupos iguais. Divida 45 por 5 e obtenha 9 por grupo.",
+      "pista": "Parte de cada grupo × número de grupos = total.",
+      "apoios": {
+        "leitura": "O total é 45. A pergunta pede quanto fica em apenas um dos 5 grupos.",
+        "base": "Desenhe 5 círculos. Distribua os 45 pontos, um em cada círculo por vez, até acabar.",
+        "calculo": "Confira de trás para frente. Se o resultado for 9, então 5 × 9 deve dar 45.",
+        "confusao": "5 conta os grupos. O que procuramos é o tamanho de cada grupo."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 9 × 5 = 45.",
+      "verificacao": [
+        "partilha",
+        45,
+        5
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "1c2a02f239b5e60e3e5630cea3224a8b9f7a1b25476ff1bb0f507f6221743095"
+    },
+    {
+      "id": "F14",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Porcentagem de uma quantidade",
+      "pergunta": "Uma caixa tinha 90 peças e 20% foram usadas. Quantas peças foram usadas?",
+      "opcoes": [
+        "20",
+        "72",
+        "19",
+        "18"
+      ],
+      "correta": "18",
+      "explicacao": "Multiplique 90 por 20 e divida por 100. O resultado é 1800 ÷ 100 = 18.",
+      "pista": "Um por cento significa uma parte de cada cem.",
+      "apoios": {
+        "leitura": "A pergunta pede o valor correspondente a 20% do total de 90.",
+        "base": "Pense em 1% de 90 como 90 ÷ 100. Precisamos de 20 dessas partes.",
+        "calculo": "Verifique a multiplicação primeiro. 90 × 20 = 1800. Depois divida por 100.",
+        "confusao": "A parte é 18. O restante, que não foi pedido, seria 72."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 18 × 100 = 1800 = 90 × 20.",
+      "verificacao": [
+        "percentual",
+        90,
+        20
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "385d2920771e018323defadf414b72bcde85a25e1fc26a949b4a1a268cbcb2f5"
+    },
+    {
+      "id": "F15",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Preço de uma unidade",
+      "pergunta": "Cinco ingressos iguais custaram juntos 70 reais. Quanto custou um ingresso, em reais?",
+      "opcoes": [
+        "14",
+        "65",
+        "15",
+        "5"
+      ],
+      "correta": "14",
+      "explicacao": "Divida o total de 70 por 5. O resultado por unidade é 14.",
+      "pista": "Preço de um item × quantidade = valor total.",
+      "apoios": {
+        "leitura": "O total é 70 reais. Procure quanto custa só uma unidade.",
+        "base": "Imagine 5 montes iguais de moedas de um real. Juntos têm 70 moedas. Distribua uma moeda por monte a cada volta.",
+        "calculo": "Confira de trás para frente. Se o resultado for 14, então 5 × 14 deve dar 70.",
+        "confusao": "5 é a quantidade de unidades. 70 é o custo de todas juntas."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 14 × 5 = 70.",
+      "verificacao": [
+        "custo_unitario",
+        70,
+        5
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "61a41df4c8ff7b5c826758b7c98727c6d526de85169f5c4ef00ccc6ad4e85e80"
+    },
+    {
+      "id": "F16",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Partilha em grupos iguais",
+      "pergunta": "Distribua 54 crachás igualmente entre 3 mesas. Quantos crachás cabem a cada mesa?",
+      "opcoes": [
+        "51",
+        "3",
+        "19",
+        "18"
+      ],
+      "correta": "18",
+      "explicacao": "São 3 grupos iguais. Divida 54 por 3 e obtenha 18 por grupo.",
+      "pista": "Parte de cada grupo × número de grupos = total.",
+      "apoios": {
+        "leitura": "O total é 54. A pergunta pede quanto fica em apenas um dos 3 grupos.",
+        "base": "Desenhe 3 círculos. Distribua os 54 pontos, um em cada círculo por vez, até acabar.",
+        "calculo": "Confira de trás para frente. Se o resultado for 18, então 3 × 18 deve dar 54.",
+        "confusao": "3 conta os grupos. O que procuramos é o tamanho de cada grupo."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 18 × 3 = 54.",
+      "verificacao": [
+        "partilha",
+        54,
+        3
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "7271f8824d83b20d532f6fa19eb33d92754efebbf2f2eff9c5722838c91aef15"
+    },
+    {
+      "id": "F17",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Porcentagem de uma quantidade",
+      "pergunta": "De 200 documentos, 35% foram assinados. Quantos foram assinados?",
+      "opcoes": [
+        "70",
+        "71",
+        "130",
+        "35"
+      ],
+      "correta": "70",
+      "explicacao": "Multiplique 200 por 35 e divida por 100. O resultado é 7000 ÷ 100 = 70.",
+      "pista": "Um por cento significa uma parte de cada cem.",
+      "apoios": {
+        "leitura": "A pergunta pede o valor correspondente a 35% do total de 200.",
+        "base": "Pense em 1% de 200 como 200 ÷ 100. Precisamos de 35 dessas partes.",
+        "calculo": "Verifique a multiplicação primeiro. 200 × 35 = 7000. Depois divida por 100.",
+        "confusao": "A parte é 70. O restante, que não foi pedido, seria 130."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 70 × 100 = 7000 = 200 × 35.",
+      "verificacao": [
+        "percentual",
+        200,
+        35
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "793171360b4cc174f2bfe2edffb85f484921adc2081b6835a2ec0439b477157d"
+    },
+    {
+      "id": "F18",
+      "alvo": "fundamentos",
+      "versao": "1",
+      "origem": "autoral",
+      "habilidade": "Preço de uma unidade",
+      "pergunta": "O valor total de oito canecas do mesmo preço é 96 reais. Quanto custa uma, em reais?",
+      "opcoes": [
+        "13",
+        "12",
+        "88",
+        "8"
+      ],
+      "correta": "12",
+      "explicacao": "Divida o total de 96 por 8. O resultado por unidade é 12.",
+      "pista": "Preço de um item × quantidade = valor total.",
+      "apoios": {
+        "leitura": "O total é 96 reais. Procure quanto custa só uma unidade.",
+        "base": "Imagine 8 montes iguais de moedas de um real. Juntos têm 96 moedas. Distribua uma moeda por monte a cada volta.",
+        "calculo": "Confira de trás para frente. Se o resultado for 12, então 8 × 12 deve dar 96.",
+        "confusao": "8 é a quantidade de unidades. 96 é o custo de todas juntas."
+      },
+      "fonte": "Demonstração aritmética. Conferência pela operação inversa — 12 × 8 = 96.",
+      "verificacao": [
+        "custo_unitario",
+        96,
+        8
+      ],
+      "revisado": true,
+      "conflito": false,
+      "selo": "f1be34926ddde66694cfa4a1f3386cec11911124545b397ab016e24babcfe5d9"
+    }
+  ]
+}

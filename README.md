@@ -1,2 +1,48 @@
-# tutor-ia-adaptativo
-Sistema inteligente de aprendizagem adaptativa e preparação para concursos públicos
+# Tutor IA Adaptativo
+
+Sistema inteligente de aprendizagem adaptativa e preparação para concursos públicos.
+
+[Abrir o aplicativo](https://tutor-ia-adaptativo-4zwqdvwnt3app2sxaqxxfcn.streamlit.app/)
+
+**Piloto 0.2.0 · Núcleo 1.1** — 18 questões autorais de matemática básica, com partilha, porcentagem e preço por unidade. Nenhuma prova, banca ou pessoa é predefinida. O piloto não calcula chance de aprovação.
+
+## Como experimentar
+
+Abra **Aula guiada** e tente resolver o problema das peças. Toque na resposta e indique a confiança para avançar, ou use o botão para pular a confiança. Se errar, informe onde travou. Compare a explicação com o desenho e tente outra questão da mesma habilidade.
+
+| Modalidade | Como funciona |
+| --- | --- |
+| Aula guiada e simulado guiado | Tentativa, explicação e até dois exercícios novos de fixação, conforme o desempenho, o tempo informado e os itens disponíveis. |
+| Treino rápido e diagnóstico | Até dez questões. O tutor pode mudar a ordem das próximas questões. A correção fica para o fim. O diagnóstico deste piloto tem uma rodada de um bloco. |
+| Simulado real | Amostra de até seis questões em ordem fixa, com revisão antes da entrega. Sem dicas, feedback, confiança ou adaptação durante a prova. A confiança retrospectiva é opcional. Não há cronômetro nem nota de edital. |
+| Reteste sem consulta | Uma questão inédita por habilidade selecionada, vinculada à origem. O resultado é separado. Se uma habilidade esgotar a amostra, deixa de ter retestes inéditos. |
+
+Erros, brancos e acertos com dúvida, chute ou dificuldade declarada entram na revisão. O prazo informado pode encurtar os intervalos. Acertar antes da data de revisão mantém a checagem futura. Os intervalos e a quantidade de exercícios são critérios ajustáveis do piloto.
+
+## Privacidade e continuidade
+
+A sessão é temporária e pode se perder ao recarregar a página. O uso dispensa cadastro. Os campos opcionais de identificação não selecionam conteúdo. Evite incluir dados pessoais.
+
+No resumo, abra **Guardar revisões para outro dia** e baixe o roteiro se houver pendências. Em uma nova sessão, use **Retomar um roteiro de revisão**. O JSON contém a versão do formato, a identificação da base, códigos de questões, prazos e prioridades. Guarde esse arquivo em local privado. O tutor verifica a compatibilidade antes de usá-lo e não importa notas. Não há sincronização de contas, banco de histórico nem notificações.
+
+## Implementação
+
+- `00_CEREBRO_UNIVERSAL_ADAPTATIVO.txt` documenta o comportamento pedagógico. A seção `POLITICA_JSON` define modos, intervalos e estratégias lidos pelo código.
+- `cerebro_universal.py` avalia itens, escolhe ações, sugere causas a confirmar e organiza revisões. O classificador de texto usa exemplos sintéticos e roda no servidor do próprio aplicativo.
+- `base_piloto.json` traz enunciados, referências, opções e verificações aritméticas. A aplicação recalcula as contas e verifica os selos para detectar alterações acidentais. Isso não valida a veracidade de textos arbitrários. Incluir um novo concurso exige preparar e revisar uma base própria.
+- `app.py` controla a interface e mantém a separação das sessões.
+- `tests/test_nucleo.py` verifica o motor e os fluxos da interface, incluindo o bloqueio de ajuda na prova.
+
+O piloto funciona sem chave de IA externa. Uma integração opcional com OpenRouter só fica disponível com o segredo de servidor `TUTOR_OPENROUTER_KEY` e após ação explícita no modo guiado. O serviço recebe as instruções públicas e sinais de estratégia, sem nome, resposta ou relato livre. Só pode sugerir uma opção de apoio permitida. A pontuação continua sob controle do aplicativo. Os testes simulam o serviço. A cota é compartilhada em sites públicos e o limite por rodada não protege uma cota global.
+
+**Não publique segredos, roteiros pessoais, perfis de alunos ou documentos privados no repositório.**
+
+## Execução e testes locais
+
+Use um ambiente Python com as dependências declaradas no projeto. Execute os comandos na raiz do repositório.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m streamlit run app.py
+```

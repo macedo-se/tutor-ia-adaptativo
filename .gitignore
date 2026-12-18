@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Roteiros de revisão individuais exportados pelo tutor
+revisao-tutor*.json
