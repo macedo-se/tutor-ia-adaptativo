@@ -8,6 +8,9 @@ from inspect import signature
 
 import cerebro_universal as motor
 import treino_assunto
+import pcpe_revisao
+import pcpe_domingo
+from simulado_semanal import render_simulado_semanal
 import streamlit as st
 
 st.set_page_config(page_title="Tutor IA Adaptativo", page_icon="🧠", layout="centered")
@@ -219,7 +222,11 @@ def menu_inicial():
     if ss.roteiro["pendencias"]:
         revisoes()
     if PCPE:
-        treino_assunto.interface(st, itens)
+        treino_assunto.interface(st, itens, revisao=lambda pares, chave: pcpe_revisao.render_revisao(st, pares, chave))
+        with st.expander("🗓️ Simulado de domingo + redação", expanded=bool(ss.get("pcpe_domingo_rodada"))):
+            render_simulado_semanal()
+            pcpe_domingo.render(st, itens)
+        pcpe_revisao.render_biblioteca(st)
     st.subheader("Como vamos estudar?")
     with st.container(key="modalidades"):
         a, b = st.columns(2)
@@ -644,6 +651,7 @@ def resumo(r):
             st.link_button("Abrir IA -ESTUDOS", "https://chatgpt.com/g/g-p-695cde8f23248191a0df981a3a3ba13a/project")
             st.caption("O aplicativo não envia dados automaticamente ao ChatGPT.")
         if revisao:
+            pcpe_revisao.render_revisao(st, [(itens[i], r["resp"][i]) for i in r["resp"]], "objetiva")
             with st.expander("Resumo e áudio de revisão"):
                 trecho = " ".join(dict.fromkeys(revisao[:5]))
                 st.write(trecho)
@@ -774,7 +782,7 @@ with st.sidebar:
         st.metric("Taxa de acertos", f"{a['acertos'] / a['total']:.0%}" if a["total"] else "—")
     if r and r["fase"] != "fim" and st.button("Sair e descartar treino"):
         menu()
-    st.caption(f"Versão 0.4.0 · Núcleo {motor.VERSAO} · sessão temporária")
+    st.caption(f"Versão 0.5.0 · Núcleo {motor.VERSAO} · sessão temporária")
 
 if not r:
     menu_inicial()

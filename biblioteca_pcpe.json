@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-19",
+  "exam": {
+    "contest": "Polícia Civil de Pernambuco",
+    "role": "Cargo 1 — Agente de Polícia",
+    "organizer": "Cebraspe",
+    "exam_date": "2027-03-07",
+    "shift": "tarde",
+    "duration_minutes": 240,
+    "objective": {
+      "total": 60,
+      "direito": 20,
+      "especificos": 40,
+      "format": "A–E",
+      "correct": 1,
+      "wrong": 0,
+      "blank": 0,
+      "elimination_floor": 30
+    },
+    "writing": {
+      "max_lines": 30,
+      "max_points": 30,
+      "elimination_floor": 15
+    },
+    "syllabus_section": "22.2.3",
+    "syllabus_source": "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/519CF9F3EE34C628187EC74117A647546F1BAC48B20D818048E5D3DC90DF3515.html",
+    "subjects": [
+      "Legislação Estadual",
+      "Constitucional",
+      "Administrativo",
+      "Penal",
+      "Processo Penal",
+      "Português",
+      "Informática",
+      "Raciocínio Lógico",
+      "Contabilidade",
+      "Estatística"
+    ],
+    "notes": "Piso objetivo não garante correção da discursiva: há também limite por classificação. Consulte o portal para mudanças e local da prova."
+  },
+  "documents": [
+    {
+      "label": "Portal Cebraspe PC-PE 2026 — publicações e novas retificações",
+      "url": "https://www.cebraspe.org.br/concursos/pc_pe_26",
+      "type": "portal"
+    },
+    {
+      "label": "Edital nº1 consolidado até o nº3 — HTML",
+      "url": "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/519CF9F3EE34C628187EC74117A647546F1BAC48B20D818048E5D3DC90DF3515.html",
+      "type": "edital"
+    },
+    {
+      "label": "Edital consolidado — PDF",
+      "url": "https://cdn.cebraspe.org.br/concursos/pc_pe_26/arquivos/19E649EFD47D414D072E0EBB585FDBE3E315F1A3D8F6C94626FB29E70ECB66FB.pdf",
+      "type": "edital"
+    },
+    {
+      "label": "Edital nº2 (15/10/2026) — inclui Estatuto da Juventude no Penal",
+      "url": "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/C2C0328EECB707D52AE67C726B581D01DC14E717F030B44D84350A0C5337382C.html",
+      "type": "retificação"
+    },
+    {
+      "label": "Edital nº3 (09/11/2026) — alterações incorporadas e identificadas no consolidado",
+      "url": "https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/519CF9F3EE34C628187EC74117A647546F1BAC48B20D818048E5D3DC90DF3515.html",
+      "type": "retificação incorporada"
+    },
+    {
+      "label": "Edital nº4 (17/12/2026) — reabertura documental; não muda o programa",
+      "url": "https://cdn.cebraspe.org.br/concursos/pc_pe_26/arquivos/283947222CFD31F3688C2BAC1539C60DEABAF86A27597D203A4AD896636A5B50.pdf",
+      "type": "comunicado"
+    }
+  ],
+  "historical_exams": [
+    {
+      "id": "pcpe-2024",
+      "label": "PC-PE Agente (Cebraspe, aplicação 25/02/2024)",
+      "date": "2024-02-25",
+      "format": "A–E",
+      "cohort": "A — mesmo cargo e órgão",
+      "included_in_discipline_frequency": true,
+      "printed": 60,
+      "valid": 53,
+      "annulled": [
+        4,
+        14,
+        25,
+        35,
+        40,
+        47,
+        54
+      ],
+      "discipline_counts": [
+        {
+          "discipline": "Legislação Estadual",
+          "first": 1,
+          "last": 4,
+          "printed": 4,
+          "valid": 3,
+          "annulled": [
+            4
+          ]
+        },
+        {
+          "discipline": "Constitucional",
+          "first": 5,
+          "last": 7,
+          "printed": 3,
+          "valid": 3,
+          "annulled": []
+        },
+        {
+          "discipline": "Administrativo",
+          "first": 8,
+          "last": 10,
+          "printed": 3,
+          "valid": 3,
+          "annulled": []
+        },
+        {
+          "discipline": "Penal",
+          "first": 11,
+          "last": 15,
+          "printed": 5,
+          "valid": 4,
+          "annulled": [
+            14
+          ]
+        },
+        {
+          "discipline": "Processo Penal",
+          "first": 16,
+          "last": 20,
+          "printed": 5,
+          "valid": 5,
+          "annulled": []
+        },
+        {
+          "discipline": "Português",
+          "first": 21,
+          "last": 32,
+          "printed": 12,
+          "valid": 11,
+          "annulled": [
+            25
+          ]
+        },
+        {
+          "discipline": "Informática",
+          "first": 33,
+          "last": 38,
+          "printed": 6,
+          "valid": 5,
+          "annulled": [
+            35
+          ]
+        },
+        {
+          "discipline": "Raciocínio Lógico",
+          "first": 39,
+          "last": 45,
+          "printed": 7,
+          "valid": 6,
+          "annulled": [
+            40
+          ]
+        },
+        {
+          "discipline": "Contabilidade",
+          "first": 46,
+          "last": 53,
+          "printed": 8,
+          "valid": 7,
+          "annulled": [
+            47
+          ]
+        },
+        {
+          "discipline": "Estatística",
+          "first": 54,
+          "last": 60,
+          "printed": 7,
+          "valid": 6,
+          "annulled": [
+            54
+          ]
+        }
+      ],
+      "cadernos": [
+        {
+          "label": "Noções de Direito",
+          "url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/MATRIZ_954PC_PECB1_00_COM_JUSTIFICATIVA.PDF",
+          "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/GAB_DEFINITIVO_MATRIZ_954PC_PECB1_00.PDF",
+          "first": 1,
+          "last": 20
+        },
+        {
+          "label": "Conhecimentos Específicos",
+          "url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.PDF",
+          "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/GAB_DEFINITIVO_MATRIZ_954PC_PE001_00.PDF",
+          "first": 21,
+          "last": 60
+        }
+      ],
+      "notable_items": [
+        {
+          "number": 46,
+          "topic": "Contabilidade"
+        },
+        {
+          "number": 48,
+          "topic": "Contabilidade"
+        },
+        {
+          "number": 50,
+          "topic": "Contabilidade"
+        }
+      ]
+    },
+    {
+      "id": "pcro-2022",
+      "label": "PC-RO Agente (Cebraspe, aplicação 09/10/2022) — caderno de Específicos",
+      "date": "2022-10-09",
+      "format": "A–E",
+      "cohort": "B — outro estado, mesmo cargo; transferência pontual",
+      "included_in_discipline_frequency": false,
+      "cadernos": [
+        {
+          "label": "Conhecimentos Específicos",
+          "url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/733_PCROAGENTE_001_01.PDF",
+          "gabarito_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_001_01.PDF",
+          "first": 31,
+          "last": 100
+        }
+      ],
+      "notable_items": [
+        {
+          "number": 57,
+          "topic": "Balanço Patrimonial / situação líquida"
+        },
+        {
+          "number": 58,
+          "topic": "Fato administrativo permutativo"
+        },
+        {
+          "number": 61,
+          "topic": "Escrituração / compra de imobilizado à vista"
+        }
+      ],
+      "accounting_sample": {
+        "first": 56,
+        "last": 65,
+        "printed": 10,
+        "valid": 10,
+        "comparison": "Apenas contagem do bloco próprio de Contabilidade no caderno PC-RO; não somar ao histórico PC-PE."
+      }
+    },
+    {
+      "id": "pcpe-2016",
+      "label": "SDS/PE Polícia Civil — Agente (Cebraspe, aplicação 12/06/2016)",
+      "date": "2016-06-12",
+      "format": "A–E",
+      "cohort": "C — mesmo cargo e estado, programa antigo; prática de formulação sem reaproveitar legislação ou distribuição",
+      "included_in_discipline_frequency": false,
+      "printed": 60,
+      "valid": 57,
+      "annulled": [
+        11,
+        33,
+        42
+      ],
+      "discipline_counts": [],
+      "cadernos": [
+        {
+          "label": "Conhecimentos Gerais",
+          "url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_CG1_01.PDF",
+          "gabarito_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/Gab_Definitivo_258_SDS_PE_CG1_01.PDF",
+          "first": 1,
+          "last": 20
+        },
+        {
+          "label": "Agente — Conhecimentos Específicos",
+          "url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_001_01.PDF",
+          "gabarito_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/Gab_Definitivo_258_SDS_PE_001_01.PDF",
+          "first": 21,
+          "last": 60
+        }
+      ]
+    }
+  ],
+  "focus_topics": [
+    {
+      "id": "balanco",
+      "label": "Balanço Patrimonial",
+      "aliases": [
+        "balanço patrimonial",
+        "patrimônio líquido",
+        "ativo passivo",
+        "balanço"
+      ],
+      "exam_section": "22.2.3.2 — Contabilidade Geral, itens 2 e 9",
+      "priority_basis": "Fundamento com transferência para fatos contábeis.",
+      "sources": [
+        {
+          "label": "CPC 00 (R2), §§4.3, 4.26 e 4.63",
+          "url": "https://www.cpc.org.br/Arquivos/Documentos/573_CPC00%28R2%29.pdf",
+          "type": "norma"
+        },
+        {
+          "label": "CPC 26 (R1) — apresentação das demonstrações",
+          "url": "https://www.cpc.org.br/CPC/Documentos-Emitidos/Pronunciamentos/Pronunciamento?Id=57",
+          "type": "norma"
+        }
+      ],
+      "worksheet": {
+        "preview": [
+          "Classifique caixa, equipamento e dívida.",
+          "Use Ativo = Passivo + PL."
+        ],
+        "note_prompts": [
+          "Explique em uma frase a diferença entre caixa e dívida.",
+          "Anote o que não muda numa compra à vista de bem reconhecido como ativo."
+        ],
+        "application": "Compare o balanço antes e depois do pagamento de dívida já registrada, sem juros."
+      },
+      "videos": [
+        {
+          "label": "Estrutura e classificação das contas no balanço patrimonial",
+          "publisher": "Professor Tonelo",
+          "url": "https://www.youtube.com/watch?v=TxOlAGr205c",
+          "published_on": "2023-05-20",
+          "scope": "Aula complementar; priorize a classificação de ativo, passivo e PL. Duração não confirmada; norma é a referência."
+        }
+      ]
+    },
+    {
+      "id": "penal",
+      "label": "Direito Penal: consumação, tentativa e furto",
+      "aliases": [
+        "direito penal",
+        "penal",
+        "consumação",
+        "tentativa",
+        "repouso noturno",
+        "furto"
+      ],
+      "exam_section": "22.2.3.1 — Noções de Direito Penal, especialmente itens 2 e 5",
+      "priority_basis": "Separar conceito, requisito e exceção em casos abstratos.",
+      "sources": [
+        {
+          "label": "Código Penal — arts. 14 e 155",
+          "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+          "type": "lei"
+        },
+        {
+          "label": "STJ — Tema repetitivo 1144: repouso noturno",
+          "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?cod_tema_final=1144&cod_tema_inicial=1144&novaConsulta=true&tipo_pesquisa=T",
+          "type": "jurisprudência"
+        },
+        {
+          "label": "STJ — Tema repetitivo 1087: furto qualificado",
+          "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?cod_tema_final=1087&cod_tema_inicial=1087&novaConsulta=true&tipo_pesquisa=T",
+          "type": "jurisprudência"
+        },
+        {
+          "label": "STF — Tema 1281: acompanhe o andamento; embargos rejeitados, registro de 01/12/2026",
+          "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=6695433&numeroProcesso=1449275&numeroTema=1281",
+          "type": "andamento judicial"
+        }
+      ],
+      "worksheet": {
+        "preview": [
+          "Identifique as palavras que distinguem consumação de tentativa.",
+          "Separe causa de aumento de qualificadora."
+        ],
+        "note_prompts": [
+          "Escreva os dois requisitos centrais da tentativa em uma frase.",
+          "Em questões de jurisprudência, anote qual tribunal foi citado e qual questão ele decidiu. Não trate ausência de repercussão geral no STF como julgamento de mérito."
+        ],
+        "application": "Em dois casos didáticos, marque o trecho do enunciado que muda a classificação."
+      },
+      "videos": [
+        {
+          "label": "Furto noturno e qualificadoras: Tema 1087",
+          "publisher": "Canal do Penal — Prof. Rodrigo Vilela Veiga",
+          "url": "https://www.youtube.com/watch?v=NW8tVTOzZLE",
+          "published_on": "2022-06-16",
+          "scope": "Aula sobre o entendimento de 2022; comparar com o andamento oficial antes de generalizar. Duração não confirmada."
+        }
+      ]
+    },
+    {
+      "id": "excel",
+      "label": "Excel: referências relativas, absolutas e mistas",
+      "aliases": [
+        "excel",
+        "referência mista",
+        "referência absoluta",
+        "referência relativa",
+        "planilha"
+      ],
+      "exam_section": "22.2.3.2 — Informática, item 2.2.2",
+      "priority_basis": "Exercícios curtos ajudam a testar se trava coluna, linha ou ambas.",
+      "sources": [
+        {
+          "label": "Microsoft — alternar referências relativas, absolutas e mistas",
+          "url": "https://support.microsoft.com/pt-br/excel/switch-between-relative-absolute-and-mixed-references",
+          "type": "documentação"
+        }
+      ],
+      "worksheet": {
+        "preview": [
+          "O cifrão trava o que está à sua direita.",
+          "Copiar para a direita muda coluna; copiar para baixo muda linha, se não estiverem travadas."
+        ],
+        "note_prompts": [
+          "Preencha as formas que travam só a linha, só a coluna e as duas.",
+          "Escreva uma regra em suas palavras antes de testar."
+        ],
+        "application": "Copie uma fórmula simples duas linhas abaixo e uma coluna à direita e confira o resultado."
+      }
+    },
+    {
+      "id": "logica",
+      "label": "Raciocínio Lógico: conjuntos, razão e proporção",
+      "aliases": [
+        "conjuntos",
+        "proporção",
+        "razão",
+        "raciocínio lógico"
+      ],
+      "exam_section": "22.2.3.2 — Raciocínio Lógico, itens 3 e 14",
+      "priority_basis": "Testar transferência entre interpretar o enunciado e executar o cálculo.",
+      "sources": [
+        {
+          "label": "Cebraspe PC-PE Agente 2024 — caderno com justificativas, questões 39–45",
+          "url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.PDF",
+          "type": "prova"
+        },
+        {
+          "label": "Cebraspe — gabarito definitivo dos Específicos",
+          "url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/GAB_DEFINITIVO_MATRIZ_954PC_PE001_00.PDF",
+          "type": "gabarito"
+        }
+      ],
+      "worksheet": {
+        "preview": [
+          "Não confunda parte:parte com parte:total.",
+          "Na união, a interseção só pode ser contada uma vez."
+        ],
+        "note_prompts": [
+          "Antes de calcular, anote em palavras o que cada número representa.",
+          "Desenhe dois círculos e indique onde vai a interseção."
+        ],
+        "application": "Reescreva um exercício de parte:parte usando parte:total e confira a equivalência."
+      }
+    },
+    {
+      "id": "portugues",
+      "label": "Português: ortografia, pontuação e pronomes",
+      "aliases": [
+        "ortografia",
+        "acentuação",
+        "pontuação",
+        "pronomes",
+        "português"
+      ],
+      "exam_section": "22.2.3.2 — Língua Portuguesa, itens 3, 4.1 e 5",
+      "priority_basis": "Transferência direta para alternativas e redação manuscrita.",
+      "sources": [
+        {
+          "label": "ABL — Vocabulário Ortográfico da Língua Portuguesa",
+          "url": "https://www.academia.org.br/nossa-lingua/busca-no-vocabulario",
+          "type": "referência"
+        },
+        {
+          "label": "Cebraspe — caderno PC-PE Agente 2024, questões 21–32",
+          "url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.PDF",
+          "type": "prova"
+        }
+      ],
+      "worksheet": {
+        "preview": [
+          "Confira a grafia no VOLP.",
+          "Leia o período procurando o termo retomado por cada pronome."
+        ],
+        "note_prompts": [
+          "Anote três palavras com grafia que você confundiu e uma frase para cada.",
+          "Marque em duas frases onde a vírgula mudaria o sentido."
+        ],
+        "application": "Reescreva o parágrafo mais difícil de uma redação, corrigindo dois tipos de erro."
+      }
+    },
+    {
+      "id": "backup",
+      "label": "Informática: tipos de backup",
+      "aliases": [
+        "backup",
+        "cópia de segurança"
+      ],
+      "exam_section": "22.2.3.2 — Informática, item 3.5",
+      "priority_basis": "Identificar que cópias são necessárias para restaurar em cada estratégia.",
+      "sources": [
+        {
+          "label": "CERT.br — Cartilha de Segurança para Internet: backups",
+          "url": "https://cartilha.cert.br/fasciculos/backup/fasciculo-backup.pdf",
+          "type": "guia técnico"
+        },
+        {
+          "label": "IBM — tipos de backup e restauração",
+          "url": "https://www.ibm.com/br-pt/think/topics/backup-and-restore",
+          "type": "documentação"
+        }
+      ],
+      "worksheet": {
+        "preview": [
+          "Compare a cópia completa com cópias baseadas em alterações.",
+          "Diferencie fazer a cópia de conseguir restaurá-la."
+        ],
+        "note_prompts": [
+          "Monte uma tabela com tipo de cópia, ponto de referência e arquivos necessários na restauração."
+        ],
+        "application": "Explique como restauraria arquivos num cenário com uma cópia completa e alterações em dois dias."
+      },
+      "videos": [
+        {
+          "label": "Tipos de backup: completo, incremental e diferencial",
+          "publisher": "Romilton Júnior",
+          "url": "https://www.youtube.com/watch?v=s81NtoGqBv0",
+          "published_on": "2025-02-23",
+          "scope": "Aula complementar; compare o ponto de referência e quais cópias restaurar. Duração não confirmada."
+        }
+      ]
+    },
+    {
+      "id": "estatistica",
+      "label": "Estatística: leitura de tabela e probabilidade",
+      "aliases": [
+        "estatística",
+        "tabela",
+        "probabilidade",
+        "média",
+        "amostragem"
+      ],
+      "exam_section": "22.2.3.2 — Estatística, itens 1 a 3",
+      "priority_basis": "Identificar denominador, unidade e população de referência antes de calcular.",
+      "sources": [
+        {
+          "label": "Cebraspe PC-RO Agente 2022 — caderno, início do bloco de Estatística",
+          "url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/733_PCROAGENTE_001_01.PDF#page=1",
+          "type": "prova"
+        },
+        {
+          "label": "Cebraspe PC-RO Agente 2022 — gabarito definitivo",
+          "url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_001_01.PDF",
+          "type": "gabarito"
+        }
+      ],
+      "worksheet": {
+        "preview": [
+          "Leia título, unidades e cabeçalhos da tabela.",
+          "Em probabilidade condicional, mude o total de referência para o grupo dado."
+        ],
+        "note_prompts": [
+          "Destaque no enunciado qual passa a ser o grupo de referência.",
+          "Registre um exemplo de média simples e outro de média ponderada."
+        ],
+        "application": "Explique qual número é o denominador ao filtrar uma tabela por uma condição."
+      }
+    }
+  ],
+  "methodology": {
+    "source_order": [
+      "Edital vigente e documentos supervenientes",
+      "Prova do mesmo cargo/órgão e gabarito definitivo",
+      "Provas equivalentes do mesmo cargo em outro órgão, separadas",
+      "Fontes técnicas oficiais",
+      "Videoaula complementar"
+    ],
+    "count_rule": "Uma disciplina principal por questão. Contagem válida exclui anuladas; n=53 em uma única edição do mesmo cargo. Distribuição histórica não altera pesos oficiais do edital.",
+    "limits": "Amostra descritiva de uma prova; não estima probabilidade de temas, não prevê questões e não se apresenta como IA da banca. PC-RO serve para transferência, não entra no denominador PC-PE. Provas anteriores não mudam gabaritos do app. O caderno de 2016 oferece variação de formato, mas programa histórico e legislação não devem entrar no treino atual sem validação.",
+    "prioritization": "Combine edital, frequência descritiva e fraqueza medida no app; não aumente o peso de tópico fora do conteúdo. Preserve cobertura e use itens autorais rotulados.",
+    "study_methods": [
+      {
+        "label": "Recuperação ativa — Roediger e Karpicke (2006)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+        "application": "Tente responder sem consultar; corrija, e depois use questão nova para testar o mesmo conceito."
+      },
+      {
+        "label": "Prática distribuída — Cepeda et al. (2006)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+        "application": "Distribua revisões em dias distintos. A literatura não garante um intervalo ótimo único para todo assunto."
+      }
+    ]
+  },
+  "writing": {
+    "current_rules": {
+      "section": "9.1, 9.4, 9.8.5 e 9.8.5.1",
+      "formula": "NPD = NC − 6 × NE ÷ TL",
+      "note": "Redação manuscrita sobre segurança pública; até 30 linhas. Correção interna é treino, não nota oficial."
+    },
+    "archive": {
+      "label": "Discursiva Agente PC-PE 2024 — caderno",
+      "url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/954_PC_PE_DISC_01.PDF",
+      "rubric_url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/PC_PE_23_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_01.PDF"
+    },
+    "practice_themes": [
+      {
+        "title": "Integração de dados na segurança pública",
+        "status": "autoral; não previsão",
+        "points": [
+          "Explique a utilidade da integração.",
+          "Discuta um risco de uso inadequado dos dados.",
+          "Proponha uma medida de governança e indique quem a executa."
+        ]
+      },
+      {
+        "title": "Prevenção da violência com atuação local",
+        "status": "autoral; não previsão",
+        "points": [
+          "Delimite um problema de prevenção.",
+          "Explique como duas instituições podem cooperar.",
+          "Proponha um indicador para avaliar o resultado."
+        ]
+      }
+    ]
+  }
+}
