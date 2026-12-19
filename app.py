@@ -7,7 +7,7 @@ from collections import Counter
 from inspect import signature
 
 import cerebro_universal as motor
-import treino_assunto
+import treino_assunto_pcpe_v05 as treino_assunto
 import pcpe_revisao
 import pcpe_domingo
 from simulado_semanal import render_simulado_semanal
