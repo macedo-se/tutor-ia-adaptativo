@@ -254,6 +254,38 @@
         "valid": 10,
         "comparison": "Apenas contagem do bloco próprio de Contabilidade no caderno PC-RO; não somar ao histórico PC-PE."
       }
+    },
+    {
+      "id": "pcpe-2016",
+      "label": "SDS/PE Polícia Civil — Agente (Cebraspe, aplicação 12/06/2016)",
+      "date": "2016-06-12",
+      "format": "A–E",
+      "cohort": "C — mesmo cargo e estado, programa antigo; prática de formulação sem reaproveitar legislação ou distribuição",
+      "included_in_discipline_frequency": false,
+      "printed": 60,
+      "valid": 57,
+      "annulled": [
+        11,
+        33,
+        42
+      ],
+      "discipline_counts": [],
+      "cadernos": [
+        {
+          "label": "Conhecimentos Gerais",
+          "url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_CG1_01.PDF",
+          "gabarito_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/Gab_Definitivo_258_SDS_PE_CG1_01.PDF",
+          "first": 1,
+          "last": 20
+        },
+        {
+          "label": "Agente — Conhecimentos Específicos",
+          "url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_001_01.PDF",
+          "gabarito_url": "https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/Gab_Definitivo_258_SDS_PE_001_01.PDF",
+          "first": 21,
+          "last": 60
+        }
+      ]
     }
   ],
   "focus_topics": [
@@ -546,7 +578,7 @@
       "Videoaula complementar"
     ],
     "count_rule": "Uma disciplina principal por questão. Contagem válida exclui anuladas; n=53 em uma única edição do mesmo cargo. Distribuição histórica não altera pesos oficiais do edital.",
-    "limits": "Amostra descritiva de uma prova; não estima probabilidade de temas, não prevê questões e não se apresenta como IA da banca. PC-RO serve para transferência, não entra no denominador PC-PE. Provas anteriores não mudam gabaritos do app.",
+    "limits": "Amostra descritiva de uma prova; não estima probabilidade de temas, não prevê questões e não se apresenta como IA da banca. PC-RO serve para transferência, não entra no denominador PC-PE. Provas anteriores não mudam gabaritos do app. O caderno de 2016 oferece variação de formato, mas programa histórico e legislação não devem entrar no treino atual sem validação.",
     "prioritization": "Combine edital, frequência descritiva e fraqueza medida no app; não aumente o peso de tópico fora do conteúdo. Preserve cobertura e use itens autorais rotulados.",
     "study_methods": [
       {
