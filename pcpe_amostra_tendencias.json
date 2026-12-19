@@ -1,0 +1,154 @@
+{
+  "versao": 1,
+  "disciplina": "Contabilidade Geral",
+  "edital": "22.2.3.2; Contabilidade Geral, itens 1–11",
+  "nota": "Etiquetas analíticas da equipe, não etiquetas da banca. A classificação por tema principal é uma simplificação. Teste retrospectivo com pouca amostra; não foi prospectivo.",
+  "temas": {
+    "fundamentos": "Fundamentos",
+    "patrimonio": "Patrimônio e equação",
+    "fatos": "Atos e fatos contábeis",
+    "contas": "Contas, natureza e saldos",
+    "plano": "Plano de contas",
+    "escrituracao": "Escrituração",
+    "operacoes": "Operações contábeis",
+    "balancete": "Balancete",
+    "balanco": "Balanço Patrimonial",
+    "dre": "DRE",
+    "normas": "Normas contábeis"
+  },
+  "provas": [
+    {
+      "id": "pcro-2022",
+      "rotulo": "PC-RO Agente (Cebraspe, aplicação 09/10/2022) — caderno de Específicos",
+      "data": "2022-10-09",
+      "coorte": "mesma banca e cargo semelhante, outro órgão",
+      "caderno": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/733_PCROAGENTE_001_01.PDF",
+      "gabarito": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_001_01.PDF",
+      "itens": [
+        {
+          "n": 56,
+          "tema": "fundamentos",
+          "forma": "Reconhecer o conceito",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 57,
+          "tema": "patrimonio",
+          "forma": "Calcular situação líquida a partir de contas",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 58,
+          "tema": "fatos",
+          "forma": "Classificar operação em um caso",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 59,
+          "tema": "contas",
+          "forma": "Classificar a natureza credora",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 60,
+          "tema": "contas",
+          "forma": "Classificar item no plano de contas",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 61,
+          "tema": "escrituracao",
+          "forma": "Aplicar o registro a uma compra",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 62,
+          "tema": "conciliacao",
+          "forma": "Conciliar dados bancários",
+          "status": "adjacente, fora da amostra"
+        },
+        {
+          "n": 63,
+          "tema": "balanco",
+          "forma": "Classificar subgrupos do ativo",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 64,
+          "tema": "dre",
+          "forma": "Calcular o resultado a partir de eventos",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 65,
+          "tema": "contabilidade_publica",
+          "forma": "Reconhecer norma de contabilidade pública",
+          "status": "fora do escopo direto"
+        }
+      ],
+      "resultado_final_data": "2022-11-09",
+      "resultado_final_url": "https://cdn.cebraspe.org.br/concursos/pc_ro_22/arquivos/ED_7_PCRO_2022_RES_FIN_OBJ_PROV_DISC.PDF"
+    },
+    {
+      "id": "pcpe-2024",
+      "rotulo": "PC-PE Agente (Cebraspe, aplicação 25/02/2024)",
+      "data": "2024-02-25",
+      "coorte": "mesmo cargo e órgão",
+      "caderno": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.PDF",
+      "gabarito": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/GAB_DEFINITIVO_MATRIZ_954PC_PE001_00.PDF",
+      "itens": [
+        {
+          "n": 46,
+          "tema": "fundamentos",
+          "forma": "Identificar conceito em situação patrimonial",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 47,
+          "tema": "patrimonio",
+          "forma": "Aplicar a equação patrimonial",
+          "status": "anulada no gabarito definitivo"
+        },
+        {
+          "n": 48,
+          "tema": "fatos",
+          "forma": "Julgar três afirmações e selecionar a combinação A–E",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 49,
+          "tema": "escrituracao",
+          "forma": "Interpretar lançamento de uma operação",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 50,
+          "tema": "operacoes",
+          "forma": "Selecionar contabilização de operação financeira",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 51,
+          "tema": "balancete",
+          "forma": "Reconhecer modelos de balancete",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 52,
+          "tema": "balanco",
+          "forma": "Relacionar apresentação e classificação",
+          "status": "válida/aderente"
+        },
+        {
+          "n": 53,
+          "tema": "dre",
+          "forma": "Reconhecer apresentação na DRE",
+          "status": "válida/aderente"
+        }
+      ],
+      "resultado_final_data": "2024-04-01",
+      "resultado_final_url": "https://cdn.cebraspe.org.br/concursos/pc_pe_23/arquivos/ED_5_2023_PC_PE_RES_FINAL_OBJ_PROV_DISC.PDF"
+    }
+  ],
+  "nota_temporal": "A data do edital de resultado definitivo é o corte conservador para incluir a aplicação precedente. Uma sessão por aplicação; sem duplicar cadernos."
+}

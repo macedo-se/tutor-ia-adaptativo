@@ -1,6 +1,7 @@
 """Ponto de entrada Streamlit • piloto do núcleo universal 1.1."""
 
 import json
+import secrets
 import time
 from pathlib import Path
 from collections import Counter
@@ -10,6 +11,7 @@ import cerebro_universal as motor
 import treino_assunto_pcpe_v05 as treino_assunto
 import pcpe_revisao
 import pcpe_domingo
+import pcpe_tendencias_v1
 from simulado_semanal import render_simulado_semanal
 import streamlit as st
 
@@ -206,6 +208,17 @@ def revisoes():
         )
 
 
+def iniciar_pratica_de_formatos():
+    questoes = {q["id"]: q for q in treino_assunto.itens_bp()}
+    conjunto = [questoes[k] for k in ("BPX06", "BPX01", "BPX03")]
+    ss["focus_rodada"] = dict(
+        id=secrets.token_hex(6), questoes=treino_assunto.nova_rodada(conjunto),
+        temas=[treino_assunto.BP], limite=3,
+        status="Roteiro de formatos: classificação, cálculo e efeito de uma operação. Sem chamada externa.",
+    )
+    st.rerun()
+
+
 def menu_inicial():
     if PCPE:
         with st.expander("Fontes oficiais e limites do treino"):
@@ -227,6 +240,7 @@ def menu_inicial():
             render_simulado_semanal()
             pcpe_domingo.render(st, itens)
         pcpe_revisao.render_biblioteca(st)
+        pcpe_tendencias_v1.render(st, iniciar_pratica=iniciar_pratica_de_formatos)
     st.subheader("Como vamos estudar?")
     with st.container(key="modalidades"):
         a, b = st.columns(2)
@@ -782,7 +796,7 @@ with st.sidebar:
         st.metric("Taxa de acertos", f"{a['acertos'] / a['total']:.0%}" if a["total"] else "—")
     if r and r["fase"] != "fim" and st.button("Sair e descartar treino"):
         menu()
-    st.caption(f"Versão 0.5.0 · Núcleo {motor.VERSAO} · sessão temporária")
+    st.caption(f"Versão 0.5.1 · Núcleo {motor.VERSAO} · sessão temporária")
 
 if not r:
     menu_inicial()
