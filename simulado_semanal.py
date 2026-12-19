@@ -64,7 +64,7 @@ def segundos_restantes(inicio, agora=None):
 
 def tema_semana(hoje=None):
     hoje = datetime.now(ZoneInfo("America/Recife")).date() if hoje is None else hoje
-    return TEMAS[((hoje.toordinal() + 1) // 7) % len(TEMAS)]
+    return TEMAS[(hoje.toordinal() // 7) % len(TEMAS)]
 
 
 def _bloco(x, y, valor, tamanho=11):
