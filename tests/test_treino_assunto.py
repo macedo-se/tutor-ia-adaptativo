@@ -24,6 +24,50 @@ class TreinoAssuntoTest(unittest.TestCase):
         self.assertEqual(len(qs), 5)
         self.assertTrue(all(q["disciplina"] == "Contabilidade" for q in qs))
 
+    def test_penal_com_numero_por_extenso_e_processo_separado(self):
+        for pedido in (
+            "Monte um exercício com três questões sobre direito penal",
+            "Faça 3 exercícios de Direto Penal",
+            "Quero 3 questões básicas de Direito Penal para a Polícia Civil de Pernambuco",
+        ):
+            temas = treino.escolher(pedido, self.grupos)
+            self.assertTrue(temas)
+            self.assertEqual(treino.quantidade(pedido), 3)
+            qs = treino.montar_rodada(self.grupos, temas, 3)
+            self.assertEqual(len(qs), 3)
+            self.assertTrue(all(q["disciplina"] == "Penal" for q in qs))
+            self.assertEqual(qs[0]["correta"], "Metade.")
+        temas = treino.escolher("Monte três questões de Direito Processual Penal", self.grupos)
+        self.assertTrue(temas)
+        self.assertTrue(all(x.startswith("Processo Penal ·") for x in temas))
+        self.assertEqual(treino.escolher("Faça três de direito civil", self.grupos), [])
+        self.assertEqual(treino.escolher("Direito penal sobre tópico inventado", self.grupos), [])
+
+    def test_revisoes_especificas_sem_trocar_materia(self):
+        for pedido, tema in (("Três questões sobre repouso noturno", treino.REPOUSO),
+                              ("Crie três de consumação e tentativa", treino.CONSUMACAO),
+                              ("Lei penal no tempo", treino.LEI_TEMPO)):
+            self.assertEqual(treino.escolher(pedido, self.grupos), [tema])
+        self.assertTrue(all(q["opcoes"].count(q["correta"]) == 1
+                            and len(set(q["opcoes"])) == 5 for q in treino.itens_penal()))
+
+    def test_interface_penal_sem_api(self):
+        app = AppTest.from_file(str(ROOT / "app.py")).run(timeout=15)
+        self.assertFalse(app.exception)
+        next(x for x in app.text_input if x.label == "O que você quer praticar?").set_value(
+            "Monte um exercício com três questões sobre direito penal")
+        next(x for x in app.button if x.label == "Montar treino").click().run()
+        self.assertFalse(app.exception)
+        respostas = [r for r in app.radio if r.label.startswith("Resposta ")]
+        self.assertEqual(len(respostas), 3)
+        q = app.session_state["focus_rodada"]["questoes"][0]
+        respostas[0].set_value(chr(65 + q["opcoes"].index(q["correta"])))
+        next(x for x in app.text_input if x.label == "Por que escolheu? 1 (opcional)").set_value("Conferi a lei de 2026")
+        next(x for x in app.button if x.label == "Corrigir treino por assunto").click().run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("1 de 3 acertos" in x.value for x in app.subheader))
+        self.assertEqual(app.session_state["focus_rodada"]["resultado"][0][3], "Conferi a lei de 2026")
+
     def test_bp_gabarito_e_alternativas(self):
         qs = treino.nova_rodada(treino.itens_bp())
         self.assertEqual([q["correta"] for q in qs], [

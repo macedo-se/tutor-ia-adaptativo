@@ -5,17 +5,22 @@ import unicodedata
 from http.client import HTTPException
 
 import cerebro_universal as motor
+from penal_pcpe import CONSUMACAO, LEI_TEMPO, REPOUSO, itens_penal
 
 CPC = "https://www.cpc.org.br/Arquivos/Documentos/573_CPC00%28R2%29.pdf"
 BP = "Contabilidade · Balanço patrimonial"
 PATRIMONIO = "Contabilidade · Patrimônio"
 ALIASES = {
     BP: ("balanco patrimonial", "balanco", "bp", "equacao patrimonial"),
+    REPOUSO: ("repouso noturno", "furto noturno", "furto no repouso", "furto simples noturno", "majorante noturna"),
+    CONSUMACAO: ("consumacao", "crime consumado", "crime tentado", "tentativa", "consumacao do furto"),
+    LEI_TEMPO: ("lei penal no tempo", "retroatividade", "nao retroage", "abolitio criminis"),
     PATRIMONIO: ("patrimonio liquido", "patrimonio", "passivo exigivel"),
+    "Processo Penal · Inquérito policial": ("inquerito",),
     "Contabilidade · DRE": ("demonstracao do resultado", "dre"),
     "Contabilidade · Partidas dobradas": ("lancamento contabil", "lancamentos contabeis", "debito e credito"),
 }
-RUIDO = set("a o os as um uma umas uns e de da do dos das em com para pelo sem sobre no na nos nas por que quero me mande faca gere exercicio exercicios questao questoes pratica praticar treino treinar fixacao estudar pc pe agente cebraspe concurso prova equivale assunto materia tema por favor".split())
+RUIDO = set("a o os as um uma umas uns e de da do dos das em com para pelo sem sobre no na nos nas por que quero me mande faca gere exercicio exercicios questao questoes pratica praticar treino treinar fixacao estudar pc pe agente cebraspe concurso prova equivale assunto materia tema por favor monte montar crie criar elabore prepare prepara pode poderia preciso gostaria preciso escolha teste testes sobre assunto dessa desse desta deste basico basica basicos basicas simples intermedio intermediario intermediaria iniciantes iniciante profundas aprofundadas me ajude nivel pouco " .split())
 
 
 def normal(txt):
@@ -74,15 +79,19 @@ def itens_bp():
 
 def catalogo(itens):
     grupos = {BP: itens_bp()}
-    for q in itens.values():
+    for q in [*itens_penal(), *itens.values()]:
         grupos.setdefault(q["habilidade"], []).append(q)
     return grupos
 
 
 def quantidade(pedido):
-    termo = re.search(
-        r"\b(\d{1,3}|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez)\s+(?:exercicios?|questao|questoes|itens|perguntas?)\b", normal(pedido)
-    )
+    entradas = list(re.finditer(
+        r"\b(\d{1,3}|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez)\s+(exercicios?|questao|questoes|itens|perguntas?)\b",
+        normal(pedido),
+    ))
+    # "um exercício com três questões" pede três itens, não um.
+    termo = next((m for m in reversed(entradas) if not m[2].startswith("exercicio")),
+                 entradas[-1] if entradas else None)
     nomes = ["", "um", "dois", "tres", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"]
     if not termo:
         return 5
@@ -92,16 +101,58 @@ def quantidade(pedido):
 
 def escolher(pedido, grupos):
     txt = normal(pedido)
-    termos = set(txt.split()) - RUIDO - {t for t in txt.split() if t.isdigit()}
+    txt = re.sub(r"\b(?:policia civil de pernambuco|policia civil pernambuco|pcpe)\b", " ", txt)
+    palavras = txt.split()
+    numeros = {"um", "uma", "dois", "duas", "tres", "quatro", "cinco", "seis",
+               "sete", "oito", "nove", "dez"}
+    termos = set(palavras) - RUIDO - numeros - {t for t in palavras if t.isdigit()}
     if not termos:
         return []
     def contem(frase):
         return " " + frase + " " in " " + txt + " "
+
+    # Frases mais específicas vencem: "processo penal" não é "direito penal".
+    # Removemos só a menção da disciplina; tópicos sem suporte não ganham
+    # correspondência genérica nem são substituídos por outra disciplina.
+    materias = {}
+    for nome in grupos:
+        materia = normal(nome.split("·", 1)[0])
+        materias.setdefault(materia, []).append(nome)
+    rotas = {
+        "processo penal": ("direito processual penal", "direito processo penal", "processual penal", "processo penal", "cpp"),
+        "penal": ("direito penal", "direto penal", "codigo penal", "penal"),
+        "constitucional": ("direito constitucional", "direto constitucional", "constitucional"),
+        "administrativo": ("direito administrativo", "direto administrativo", "administrativo"),
+        "legislacao estadual": ("legislacao de pernambuco", "legislacao estadual"),
+        "contabilidade": ("contabilidade geral", "contabilidade", "contabil", "contabeis"),
+        "raciocinio logico": ("raciocinio logico", "logica", "rlm"),
+        "portugues": ("lingua portuguesa", "portugues"),
+        "informatica": ("informatica",),
+        "estatistica": ("estatistica",),
+    }
+    candidatas = []
+    for materia, aliases in rotas.items():
+        for alias in aliases:
+            if contem(alias):
+                candidatas.append((len(alias.split()), materia, alias))
+    if candidatas:
+        maior = max(peso for peso, _, _ in candidatas)
+        selecionadas = {m for peso, m, _ in candidatas if peso == maior}
+        alvo = next(iter(selecionadas)) if len(selecionadas) == 1 else None
+        alias = next((a for p, m, a in candidatas if p == maior and m == alvo), "")
+    else:
+        alvo, alias = None, ""
+    explicitamente_fora = ("direito civil", "direto civil", "direito processual civil",
+                             "processo civil", "direito tributario", "direito empresarial")
+    if any(contem(nome) for nome in explicitamente_fora):
+        return []
     explicitos = []
     for nome in grupos:
+        if alvo and nome not in materias.get(alvo, ()):
+            continue
         sub = normal(nome.split("·", 1)[-1])
         opcoes = (sub,) + ALIASES.get(nome, ())
-        pontuacao = max((len(alias.split()) for alias in opcoes if contem(alias)), default=0)
+        pontuacao = max((len(t.split()) for t in opcoes if contem(t)), default=0)
         if pontuacao:
             explicitos.append((pontuacao, nome))
     if explicitos:
@@ -109,12 +160,8 @@ def escolher(pedido, grupos):
             # Não confundir patrimônio líquido com matéria separada ao pedir balanço.
             explicitos = [(n, nome) for n, nome in explicitos if nome != PATRIMONIO]
         return [nome for _, nome in sorted(explicitos, key=lambda par: -par[0])]
-    if termos <= {"contabilidade", "contabil", "contabeis"}:
-        return [nome for nome in grupos if nome.startswith("Contabilidade · ")]
-    # Não interpretar só o nome da disciplina como correspondência de um subtópico ausente.
-    materias = {normal(nome.split("·", 1)[0]) for nome in grupos}
-    if any(termos == set(materia.split()) for materia in materias):
-        return [nome for nome in grupos if set(normal(nome.split("·", 1)[0]).split()) == termos]
+    if alvo and not (termos - set(alias.split())):
+        return materias.get(alvo, [])
     return []
 
 
@@ -151,7 +198,7 @@ def nova_rodada(questoes):
         misturadas.append({**q, "opcoes": opcoes})
     return misturadas
 
-def interface(st, itens):
+def interface(st, itens, revisao=None):
     ss = st.session_state
     grupos = catalogo(itens)
     with st.expander("🎯 Treino por assunto", expanded=True):
@@ -201,6 +248,8 @@ def interface(st, itens):
         questoes, uid = rodada["questoes"], rodada["id"]
         st.markdown("**" + "; ".join(dict.fromkeys(q["habilidade"] for q in questoes)) + "**")
         st.caption(rodada["status"] + " Itens autorais, não oficiais.")
+        if any(q["disciplina"] == "Penal" for q in questoes):
+            st.caption("Edital PC-PE Agente §22.2.3.1 · Noções de Direito Penal. Regra de atualização: §§21.32 e 21.33.")
         if BP in rodada["temas"]:
             st.caption("Edital PC-PE Agente §22.2.3.2 · Contabilidade Geral, tópicos 2 e 9.")
         if len(questoes) < rodada["limite"]:
@@ -220,7 +269,9 @@ def interface(st, itens):
                     motivo = st.selectbox(f"Motivo {n} (opcional)", ["Apliquei a regra",
                         "Não conhecia a regra", "Confundi conceitos", "Travei na leitura",
                         "Travei na conta", "Fui por eliminação"], index=None, key=f"focus_m_{uid}_{n}")
-                    registros.append((opcoes.get(marcou), conf, motivo))
+                    justificativa = st.text_input(f"Por que escolheu? {n} (opcional)", max_chars=220,
+                                                  key=f"focus_j_{uid}_{n}")
+                    registros.append((opcoes.get(marcou), conf, motivo, justificativa.strip()))
                     st.divider()
                 enviou = st.form_submit_button("Corrigir treino por assunto", type="primary")
             if enviou:
@@ -237,21 +288,35 @@ def interface(st, itens):
         st.subheader(f"{corretas} de {len(questoes)} acertos")
         st.caption(f"{len(questoes) - corretas - brancos} erro(s) · {brancos} em branco")
         relatorio = [f"PC-PE Agente | Treino por assunto | {corretas}/{len(questoes)}"]
-        for n, (q, (resposta, conf, motivo)) in enumerate(zip(questoes, resultado), 1):
+        revisaveis = []
+        for n, (q, registro) in enumerate(zip(questoes, resultado), 1):
+            resposta, conf, motivo = registro[:3]
+            justificativa = registro[3] if len(registro) > 3 else ""
             situacao = "Em branco" if resposta is None else "Certa" if resposta == q["correta"] else "Errada"
             with st.expander(f"{n}. {situacao} · {q['habilidade']}",
                              expanded=situacao != "Certa" or conf in ("Dúvida", "Chute")):
                 st.write(q["pergunta"])
                 st.write("Sua resposta:", resposta or "Em branco")
                 st.write("Resposta correta:", q["correta"])
+                if justificativa:
+                    st.text(f"Seu raciocínio: {justificativa}")
                 st.write(q["explicacao"])
                 st.caption(f"{q['id']} · {q['fonte']}")
                 if q.get("fonte_url"):
-                    st.markdown(f"[Fonte técnica: CPC 00 (R2)]({q['fonte_url']})")
-            relatorio.append(f"{q['id']} | {q['habilidade']} | {situacao} | {conf or 'Sem confiança informada'} | {motivo or 'Sem motivo informado'} | {q['explicacao']}")
+                    st.markdown(f"[Abrir fonte oficial]({q['fonte_url']})")
+            relatorio.append(f"{q['id']} | {q['habilidade']} | {situacao} | {conf or 'Sem confiança informada'} | {motivo or 'Sem motivo informado'}")
+            relatorio.append(f"Marcada: {resposta or 'Em branco'} | Correta: {q['correta']}")
+            if justificativa:
+                relatorio.append(f"Justificativa: {justificativa}")
+            relatorio.append(f"Correção: {q['explicacao']} | Fonte: {q['fonte']} {q.get('fonte_url', '')}")
+            revisaveis.append((q, {"resultado": {"Certa": "acerto", "Errada": "erro", "Em branco": "branco"}[situacao],
+                                   "confianca": normal(conf or ""), "motivo_relato": justificativa,
+                                   "motivo": motivo, "resposta": resposta}))
         st.download_button("Baixar relatório deste treino", "\n".join(relatorio),
                            file_name="pc-pe-treino-por-assunto.txt", mime="text/plain")
-        novos = {tema: [q for q in grupos[tema] if q["id"] not in ss["focus_vistos"]]
+        if revisao is not None:
+            revisao(revisaveis, "tematico")
+        novos = {tema: [q for q in grupos.get(tema, ()) if q["id"] not in ss["focus_vistos"]]
                  for tema in rodada["temas"]}
         if any(novos.values()):
             if st.button("Praticar com outras questões deste assunto", key="focus_novos"):
