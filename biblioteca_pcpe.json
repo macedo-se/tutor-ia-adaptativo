@@ -235,14 +235,25 @@
       ],
       "notable_items": [
         {
+          "number": 57,
+          "topic": "Balanço Patrimonial / situação líquida"
+        },
+        {
           "number": 58,
-          "topic": "Balanço Patrimonial / equação patrimonial"
+          "topic": "Fato administrativo permutativo"
         },
         {
           "number": 61,
-          "topic": "Contabilidade / escrituração"
+          "topic": "Escrituração / compra de imobilizado à vista"
         }
-      ]
+      ],
+      "accounting_sample": {
+        "first": 56,
+        "last": 65,
+        "printed": 10,
+        "valid": 10,
+        "comparison": "Apenas contagem do bloco próprio de Contabilidade no caderno PC-RO; não somar ao histórico PC-PE."
+      }
     }
   ],
   "focus_topics": [
@@ -457,6 +468,11 @@
           "label": "CERT.br — Cartilha de Segurança para Internet: backups",
           "url": "https://cartilha.cert.br/fasciculos/backup/fasciculo-backup.pdf",
           "type": "guia técnico"
+        },
+        {
+          "label": "IBM — tipos de backup e restauração",
+          "url": "https://www.ibm.com/br-pt/think/topics/backup-and-restore",
+          "type": "documentação"
         }
       ],
       "worksheet": {
@@ -468,7 +484,16 @@
           "Monte uma tabela com tipo de cópia, ponto de referência e arquivos necessários na restauração."
         ],
         "application": "Explique como restauraria arquivos num cenário com uma cópia completa e alterações em dois dias."
-      }
+      },
+      "videos": [
+        {
+          "label": "Tipos de backup: completo, incremental e diferencial",
+          "publisher": "Romilton Júnior",
+          "url": "https://www.youtube.com/watch?v=s81NtoGqBv0",
+          "published_on": "2025-02-23",
+          "scope": "Aula complementar; compare o ponto de referência e quais cópias restaurar. Duração não confirmada."
+        }
+      ]
     },
     {
       "id": "estatistica",
