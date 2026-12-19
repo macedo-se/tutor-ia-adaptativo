@@ -492,6 +492,7 @@ def explicar(r, i, q):
     elif len(ordem) == 1:
         st.caption("Não há outro exemplo inédito desse tema na amostra.")
     if st.button("Resumo deste treino"):
+        travar_tempo(r)
         r["fase"] = "fim"
         st.rerun()
 
@@ -591,7 +592,16 @@ def pergunta(r, i, q):
         st.rerun()
 
 
+def travar_tempo(r):
+    # O relatório não deve incluir a confiança retrospectiva nem novos reruns.
+    if "duracao_segundos" not in r:
+        inicio = r.get("inicio")
+        if inicio is not None:
+            r["duracao_segundos"] = int(max(0, time.time() - inicio))
+
+
 def fechar(r):
+    travar_tempo(r)
     r["resp"] = {i: decidir_uma(r, i, **r["marcas"][i]) for i in r["ordem"]}
     r["fase"] = "fim"
     st.rerun()
@@ -610,6 +620,7 @@ def revisar(r):
             st.rerun()
     if st.button("Encerrar e travar respostas", type="primary"):
         if r["modo"] == "real":
+            travar_tempo(r)
             r["fase"] = "relato"
             st.rerun()
         fechar(r)
@@ -643,10 +654,11 @@ def resumo(r):
         if r["modo"] == "real":
             st.caption("Formato objetivo: 1 ponto por acerto, sem desconto. Rodada autoral; não substitui a prova completa, redação ou demais etapas.")
         duvidas = sum(reg["confianca"] in ("duvida","chute") for reg in r["resp"].values())
-        duracao = int(max(0, time.time() - r.get("inicio", time.time())))
+        duracao = r.get("duracao_segundos")
+        tempo_relato = "não registrado" if duracao is None else f"{duracao//60} min {duracao%60} s"
         partes = [
             "PC-PE AGENTE · " + NOMES[r["modo"]] + " · base autoral v" + base["versao"],
-            f"Nota: {a['acertos']}/{a['total']} | erros: {a['erros']} | brancos: {a['brancos']} | dúvida/chute: {duvidas} | tempo corrido: {duracao//60} min {duracao%60} s",
+            f"Nota: {a['acertos']}/{a['total']} | erros: {a['erros']} | brancos: {a['brancos']} | dúvida/chute: {duvidas} | tempo corrido: {tempo_relato}",
         ]
         st.markdown("**Diagnóstico por disciplina**")
         for nome, c in por_disc.items():
@@ -796,7 +808,7 @@ with st.sidebar:
         st.metric("Taxa de acertos", f"{a['acertos'] / a['total']:.0%}" if a["total"] else "—")
     if r and r["fase"] != "fim" and st.button("Sair e descartar treino"):
         menu()
-    st.caption(f"Versão 0.5.1 · Núcleo {motor.VERSAO} · sessão temporária")
+    st.caption(f"Versão 0.5.2 · Núcleo {motor.VERSAO} · sessão temporária")
 
 if not r:
     menu_inicial()
