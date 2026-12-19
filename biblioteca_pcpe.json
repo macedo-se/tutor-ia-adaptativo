@@ -329,6 +329,11 @@
           "label": "STJ — Tema repetitivo 1087: furto qualificado",
           "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?cod_tema_final=1087&cod_tema_inicial=1087&novaConsulta=true&tipo_pesquisa=T",
           "type": "jurisprudência"
+        },
+        {
+          "label": "STF — Tema 1281: acompanhe o andamento; embargos rejeitados, registro de 01/12/2026",
+          "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?classeProcesso=RE&incidente=6695433&numeroProcesso=1449275&numeroTema=1281",
+          "type": "andamento judicial"
         }
       ],
       "worksheet": {
@@ -338,7 +343,7 @@
         ],
         "note_prompts": [
           "Escreva os dois requisitos centrais da tentativa em uma frase.",
-          "Anote a diferença entre o texto legal e a questão julgada pelo STJ."
+          "Em questões de jurisprudência, anote qual tribunal foi citado e qual questão ele decidiu. Não trate ausência de repercussão geral no STF como julgamento de mérito."
         ],
         "application": "Em dois casos didáticos, marque o trecho do enunciado que muda a classificação."
       },
@@ -542,7 +547,19 @@
     ],
     "count_rule": "Uma disciplina principal por questão. Contagem válida exclui anuladas; n=53 em uma única edição do mesmo cargo. Distribuição histórica não altera pesos oficiais do edital.",
     "limits": "Amostra descritiva de uma prova; não estima probabilidade de temas, não prevê questões e não se apresenta como IA da banca. PC-RO serve para transferência, não entra no denominador PC-PE. Provas anteriores não mudam gabaritos do app.",
-    "prioritization": "Combine edital, frequência descritiva e fraqueza medida no app; não aumente o peso de tópico fora do conteúdo. Preserve cobertura e use itens autorais rotulados."
+    "prioritization": "Combine edital, frequência descritiva e fraqueza medida no app; não aumente o peso de tópico fora do conteúdo. Preserve cobertura e use itens autorais rotulados.",
+    "study_methods": [
+      {
+        "label": "Recuperação ativa — Roediger e Karpicke (2006)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+        "application": "Tente responder sem consultar; corrija, e depois use questão nova para testar o mesmo conceito."
+      },
+      {
+        "label": "Prática distribuída — Cepeda et al. (2006)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+        "application": "Distribua revisões em dias distintos. A literatura não garante um intervalo ótimo único para todo assunto."
+      }
+    ]
   },
   "writing": {
     "current_rules": {
